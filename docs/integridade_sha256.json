@@ -8,6 +8,8 @@
   "data/fault_matrix.json": "1656544a7255f409e0419b82a495b9646dcb5f866c624954e54a1361a57d456c",
   "data/timing_samples.csv": "a6aa0184e9d3427443757619138b65429e92a10f71f8fc6ae7eeace65f845556",
   "demo.py": "9bc9860ef9cf7822f004c98d3654c335bdf538ebed981c57f3962b9c15c30d80",
+  "docs/matriz_referencias.pdf": "18edf9fec2a879620f73f2729ff38d0ca33cbf5ecfe86cc7a127022975491c1c",
+  "docs/matriz_referencias.xlsx": "a28194f0fefec0551def1d63f7dc86c832829b1189b3721061764f99f0df210c",
   "experiment.py": "42635b0db979d4fc53da96e2caf2267675a06911eb357a661156ea3f0ec7fdd1",
   "mitigations_experiment.py": "37208b08bab5d2c941212299ba27f8bcd24a8c2e24c3f680176fa6c3b3e753de",
   "results/environment.json": "17c9ff277c60593c23d8824993032ce8b7a5b7c18c8e8eaf53aa4d0fcac5ff2a",
