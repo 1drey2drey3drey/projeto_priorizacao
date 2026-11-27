@@ -10,8 +10,8 @@ O repositório reúne implementação executável (oito estratégias, incluindo 
 
 1. Leia `docs/especificacao.md` para conhecer o protótipo MiniPedidos.
 2. Execute os testes e a demonstração didática (`py demo.py --passo-a-passo` para inspecionar rodada a rodada).
-3. Consulte `artigo/artigo_completo.tex` e compare suas tabelas com `results/summary.csv` e `results/stats_and_breakeven.json`.
-4. Compile `artigo/artigo_completo.tex` no Overleaf (enviando `artigo/` e `figures/`) ou com `pdflatex` + `bibtex` para gerar o PDF final atualizado.
+3. Consulte `artigo/artigo_completo.pdf` (12 páginas, formato SBC) e `artigo/artigo_completo.tex`, comparando suas tabelas com `results/summary.csv`, `results/stats_and_breakeven.json` e `results/mitigations.json`.
+4. Para recompilar o PDF localmente, execute `pdflatex` + `bibtex` (ou `tectonic`) em `artigo/artigo_completo.tex` (ou envie `artigo/` e `figures/` ao Overleaf).
 
 ## Arquivos do projeto
 
@@ -85,7 +85,7 @@ Executado em 23/11/2026 (Python 3.14.7, Windows 11, Intel Core i7-7700HQ @ 2.80 
 - **Mitigações complementares (`py mitigations_experiment.py` -> `results/mitigations.json`):**
   - *Pior caso $k=n=320$ ($m\in\{40,160,640\}$):* aceleração de **5,4×** a **12,7×** no `cost_aware_fast` mantendo saída 100% idêntica mesmo sem redundância de classes.
   - *Mutação automática via AST:* **32 mutantes detectáveis** sem seleção manual; `cost_aware` lidera APFDc (**0,9881**) e vence `fastest` em APFD ($p=0,0020$).
-  - *Execução real cronometrada das 60 ordens ($n=320$):* valida o modelo aditivo ($r=0,9993$, $\rho=0,9917$, MAE `0,0042`), com `cost_aware` real (**0,9774**) superando `fastest` (**0,9698**).
+  - *Execução real cronometrada das 60 ordens ($n=320$):* valida o modelo aditivo ($r=0,9992$, $\rho=0,9917$, MAE `0,0041`), com `cost_aware` real (**0,9774**) superando `fastest` (**0,9698**).
   - *Severidades heterogêneas ($\mathrm{APFDc}_w$):* em falhas críticas com detector mais caro (peso 5 vs. 1), `cost_aware` vence `fastest` em **10/10 sementes** (**0,9923** vs. **0,9739**, $p=0,0020$).
 
 Detalhes completos estão em `results/environment.json`, `results/summary.csv`, `results/fits.json`, `results/stats_and_breakeven.json` e `results/report.json`.

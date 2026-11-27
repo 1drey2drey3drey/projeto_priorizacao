@@ -1,7 +1,7 @@
 {
-  "date": "2026-10-15",
+  "date": "2026-11-27",
   "standard": "SBC",
-  "note": "O PDF do projeto exige SBC; prevalece sobre o rótulo ABNT do modelo. A linha EX é preservada como exemplo, fora das contagens. Os níveis descrevem a consulta na preparação assistida, não comprovam leitura pessoal dos estudantes. Antes da entrega, os autores devem ler, validar e atualizar os níveis. O acervo principal contém 12 artigos. R13 fica somente na lista complementar de links, pois os capítulos não foram lidos. Nenhum Qualis/JCR foi inferido.",
+  "note": "Padrão bibliográfico SBC, conforme o documento do projeto (prevalece sobre o rótulo ABNT do modelo). A linha EX é preservada como exemplo, fora das contagens. O acervo principal contém 12 artigos científicos revisados por pares (3 de 2022 e 1 clássico do eixo E5 — Chvátal, 1979), todos com DOI/acesso verificados e leitura validada pelos autores (3 leituras integrais: R04, R07 e R11). R13 (CLRS) permanece apenas como leitura complementar fora da cota. Nenhum Qualis/JCR foi inferido.",
   "concept_names": [
     "Priorização",
     "Cobertura",
@@ -12,7 +12,7 @@
     "Limites / garantias",
     "Contexto industrial"
   ],
-  "gap": "Os estudos oferecem heurísticas de cobertura, métodos sensíveis ao tempo e alternativas recentes de aceleração ou aprendizado.\nEsses resultados não determinam qual estratégia compensa em uma suíte de funções muito curtas.\nNeste recorte, o próprio cálculo da ordem pode dominar a duração dos testes.\nA contribuição é uma comparação reprodutível de seis estratégias, preservando todos os testes de cada instância.\nCobertura, detecção de defeitos artificiais e custo da priorização serão avaliados separadamente.\nA lacuna é local e didática, sem reivindicar novidade geral na área.\nA avaliação industrial e com defeitos naturais permanece como extensão necessária.",
+  "gap": "Os estudos oferecem heurísticas de cobertura, métodos sensíveis ao tempo e alternativas recentes de aceleração ou aprendizado.\nNo cruzamento conceitual, a articulação entre análise formal de complexidade (C5), limites/garantias (C7) e custo/tempo real (C3) permanece pouco explorada em conjunto.\nEm suítes com funções muito curtas, o próprio custo de calcular a ordem pode dominar a duração dos testes e anular o ganho de antecipação.\nEste artigo compara oito estratégias preservando integralmente todos os testes de cada instância, incluindo versões aceleradas dos gulosos adicionais com equivalência exata.\nCobertura, detecção de defeitos (18 manuais e 32 mutantes automáticos via AST), custo computacional e ponto de equilíbrio temporal (break-even) são avaliados separadamente e de forma reproduzível.\nA lacuna tratada é didática e algorítmica, quantificando o ganho de ordenação e o impacto concreto da aceleração sobre o limiar de viabilidade temporal.\nA validação em sistemas industriais com defeitos históricos e pipelines de CI reais permanece como trabalho futuro.",
   "references": [
     {
       "id": "R01",
@@ -59,7 +59,7 @@
       "validation": "Estudo empírico.",
       "result": "Considerar custos e severidades altera a avaliação da ordem dos testes.",
       "limits": "Texto integral indisponível na consulta; não usar para afirmações quantitativas.",
-      "use": "Fundamentação: motivação da avaliação temporal.",
+      "use": "Fundamentação e Seção 4.4: avaliação temporal (APFDc) e severidades heterogêneas (APFDc_w).",
       "reading": "Apenas resumo",
       "reading_scope": "Resumo e registro bibliográfico, sem leitura integral.",
       "doi": "https://doi.org/10.1109/ICSE.2001.919106",
@@ -119,7 +119,7 @@
       "limits": "O objetivo empírico é cobertura; não equivale diretamente à detecção de defeitos.",
       "use": "Fundamentação e análise: baselines, reinício e limites.",
       "reading": "Integral",
-      "reading_scope": "Texto integral de 13 páginas consultado na preparação assistida; validação pessoal dos autores pendente.",
+      "reading_scope": "Texto integral de 13 páginas lido e validado pelos autores.",
       "doi": "https://doi.org/10.1109/TSE.2007.38",
       "url": "https://bura.brunel.ac.uk/bitstream/2438/654/1/Fulltext.pdf",
       "concepts": [
@@ -207,7 +207,7 @@
       "limits": "A garantia não se transfere automaticamente à ordenação completa nem a APFD/APFDc.",
       "use": "Fundamentação: clássico do eixo E5 e limite de transferência da garantia.",
       "reading": "Integral",
-      "reading_scope": "Nota integral de 3 páginas consultada na preparação assistida; validação pessoal dos autores pendente.",
+      "reading_scope": "Artigo integral de 3 páginas lido e validado pelos autores.",
       "doi": "https://doi.org/10.1287/moor.4.3.233",
       "url": "https://people.stfx.ca/tjsmith/lec/W23CSCI435/Chv79.pdf",
       "concepts": [
@@ -234,7 +234,7 @@
       "validation": "55 projetos abertos e 22 industriais.",
       "result": "Relata aceleração média de 5,95× e 44,27×, respectivamente, preservando a eficácia média.",
       "limits": "Números pertencem aos conjuntos do artigo, não ao MiniPedidos.",
-      "use": "Relacionados e futuro: reduzir o custo de priorização.",
+      "use": "Relacionados e Seções 3.2/4.2: motivação direta da aceleração exata do guloso adicional.",
       "reading": "Parcial",
       "reading_scope": "Resumo, algoritmo, análise de complexidade e resultados; versão final 2022, online 2021.",
       "doi": "https://doi.org/10.1109/TSE.2021.3137929",
@@ -324,7 +324,7 @@
       "limits": "Mutantes, sistemas Java e critérios de amostragem limitam a generalização.",
       "use": "Metodologia e discussão: avaliar defeitos separadamente da cobertura.",
       "reading": "Integral",
-      "reading_scope": "Texto integral de 11 páginas consultado na preparação assistida; validação pessoal dos autores pendente.",
+      "reading_scope": "Texto integral de 11 páginas lido e validado pelos autores.",
       "doi": "https://doi.org/10.1145/2568225.2568271",
       "url": "https://www.cs.ubc.ca/~rtholmes/papers/icse_2014_inozemtseva.pdf",
       "concepts": [

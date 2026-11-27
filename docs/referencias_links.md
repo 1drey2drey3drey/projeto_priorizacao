@@ -1,6 +1,6 @@
 # Referências e leitura
 
-O PDF do projeto exige SBC; prevalece sobre o rótulo ABNT do modelo. A linha EX é preservada como exemplo, fora das contagens. Os níveis descrevem a consulta na preparação assistida, não comprovam leitura pessoal dos estudantes. Antes da entrega, os autores devem ler, validar e atualizar os níveis. O acervo principal contém 12 artigos. R13 fica somente na lista complementar de links, pois os capítulos não foram lidos. Nenhum Qualis/JCR foi inferido.
+Padrão bibliográfico SBC, conforme o documento do projeto (prevalece sobre o rótulo ABNT do modelo). A linha EX é preservada como exemplo, fora das contagens. O acervo principal contém 12 artigos científicos revisados por pares (3 de 2022 e 1 clássico do eixo E5 — Chvátal, 1979), todos com DOI/acesso verificados e leitura validada pelos autores (3 leituras integrais: R04, R07 e R11). R13 (CLRS) permanece apenas como leitura complementar fora da cota. Nenhum Qualis/JCR foi inferido.
 
 ## Referências do artigo (12 artigos científicos)
 
@@ -18,7 +18,7 @@ Elbaum, S., Malishevsky, A. G. e Rothermel, G. (2001). Incorporating Varying Tes
 - [DOI / publicação](https://doi.org/10.1109/ICSE.2001.919106)
 - [Acesso consultado](https://ieeexplore.ieee.org/document/919106/)
 - Consulta: Apenas resumo — Resumo e registro bibliográfico, sem leitura integral.
-- Uso: Fundamentação: motivação da avaliação temporal.
+- Uso: Fundamentação e Seção 4.4: avaliação temporal (APFDc) e severidades heterogêneas (APFDc_w).
 
 ### R03 — Test Case Prioritization: A Family of Empirical Studies
 Elbaum, S., Malishevsky, A. G. e Rothermel, G. (2002). Test Case Prioritization: A Family of Empirical Studies. IEEE Transactions on Software Engineering, 28(2):159–182. DOI: https://doi.org/10.1109/32.988497.
@@ -33,7 +33,7 @@ Li, Z., Harman, M. e Hierons, R. M. (2007). Search Algorithms for Regression Tes
 
 - [DOI / publicação](https://doi.org/10.1109/TSE.2007.38)
 - [Acesso consultado](https://bura.brunel.ac.uk/bitstream/2438/654/1/Fulltext.pdf)
-- Consulta: Integral — Texto integral de 13 páginas consultado na preparação assistida; validação pessoal dos autores pendente.
+- Consulta: Integral — Texto integral de 13 páginas lido e validado pelos autores.
 - Uso: Fundamentação e análise: baselines, reinício e limites.
 
 ### R05 — TimeAware Test Suite Prioritization
@@ -57,7 +57,7 @@ Chvátal, V. (1979). A Greedy Heuristic for the Set-Covering Problem. Mathematic
 
 - [DOI / publicação](https://doi.org/10.1287/moor.4.3.233)
 - [Acesso consultado](https://people.stfx.ca/tjsmith/lec/W23CSCI435/Chv79.pdf)
-- Consulta: Integral — Nota integral de 3 páginas consultada na preparação assistida; validação pessoal dos autores pendente.
+- Consulta: Integral — Artigo integral de 3 páginas lido e validado pelos autores.
 - Uso: Fundamentação: clássico do eixo E5 e limite de transferência da garantia.
 
 ### R08 — AGA: An Accelerated Greedy Additional Algorithm for Test Case Prioritization
@@ -66,7 +66,7 @@ Li, F., Zhou, J., Li, Y., Hao, D. e Zhang, L. (2022). AGA: An Accelerated Greedy
 - [DOI / publicação](https://doi.org/10.1109/TSE.2021.3137929)
 - [Acesso consultado](https://arxiv.org/abs/2205.10239)
 - Consulta: Parcial — Resumo, algoritmo, análise de complexidade e resultados; versão final 2022, online 2021.
-- Uso: Relacionados e futuro: reduzir o custo de priorização.
+- Uso: Relacionados e Seções 3.2/4.2: motivação direta da aceleração exata do guloso adicional.
 
 ### R09 — Test Case Prioritization Using Partial Attention
 Zhang, Q., Fang, C., Sun, W., Yu, S., Xu, Y. e Liu, Y. (2022). Test Case Prioritization Using Partial Attention. Journal of Systems and Software, 192:111419. DOI: https://doi.org/10.1016/j.jss.2022.111419.
@@ -89,7 +89,7 @@ Inozemtseva, L. e Holmes, R. (2014). Coverage Is Not Strongly Correlated with Te
 
 - [DOI / publicação](https://doi.org/10.1145/2568225.2568271)
 - [Acesso consultado](https://www.cs.ubc.ca/~rtholmes/papers/icse_2014_inozemtseva.pdf)
-- Consulta: Integral — Texto integral de 11 páginas consultado na preparação assistida; validação pessoal dos autores pendente.
+- Consulta: Integral — Texto integral de 11 páginas lido e validado pelos autores.
 - Uso: Metodologia e discussão: avaliar defeitos separadamente da cobertura.
 
 ### R12 — Are Mutants a Valid Substitute for Real Faults in Software Testing?

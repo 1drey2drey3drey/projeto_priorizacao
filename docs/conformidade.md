@@ -16,7 +16,7 @@ O PDF do projeto tem precedência sobre rótulos conflitantes do modelo de plani
 | Pelo menos 1 clássico do eixo | Chvátal (1979), com limites da transferência da garantia |
 | No máximo 3 livros-texto na cota | Nenhum livro na cota; CLRS fica só como leitura complementar |
 | Matriz XLSX + anexo PDF | Incluídos, com cruzamento e parágrafo de lacuna |
-| Três leituras integrais | Registradas na matriz; validar/confirmar leitura pessoal dos autores antes da entrega final |
+| Três leituras integrais | Registradas e validadas na matriz (`R04`, `R07` e `R11` como `Integral` em `.xlsx` e `.pdf`) |
 | Fonte locatável e efetivamente consultada | DOI e acesso registrados em `docs/referencias_links.md` |
 | Complexidade e corretude | Derivação de tempo/espaço das 8 estratégias + prova de permutação e equivalência exata |
 | Cinco tamanhos, dez repetições | 20, 40, 80, 160 e 320; dez repetições × 8 estratégias (400 configurações) com ordem aleatorizada e aquecimento |

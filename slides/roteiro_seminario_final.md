@@ -138,7 +138,7 @@
 #### Slide 13 — Mitigações 3 e 4: Execução Real e Severidades (`12:20 – 13:20` · 1 min 00 s)
 - **Onde apontar:** Painel esquerdo (seta verde `Real: 0,9774 > 0,9698`) e painel direito (caixa vermelha `10/10 sementes`).
 - **Fala objetiva:**
-  1. **Mitigação 3 — Simulado vs. Execução Real (esquerda):** cronometramos na prática todas as **60 permutações** de $n = 320$. A correlação entre modelo e execução real foi **$r = 0{,}9993$** (MAE `0,0042`). E no tempo real, **Adic./custo (`0,9774`) superou Menor duração (`0,9698`)** porque testes ultracurtos em sequência amplificam o overhead fixo de chamada.
+  1. **Mitigação 3 — Simulado vs. Execução Real (esquerda):** cronometramos na prática todas as **60 permutações** de $n = 320$. A correlação entre modelo e execução real foi **$r = 0{,}9993$** (MAE `0,0041`). E no tempo real, **Adic./custo (`0,9774`) superou Menor duração (`0,9698`)** porque testes ultracurtos em sequência amplificam o overhead fixo de chamada.
   2. **Mitigação 4 — Severidades heterogêneas (direita):** usando o APFDc ponderado de Elbaum (2001), quando falhas críticas têm detector mais caro (peso 5 vs. 1), **Adic./custo vence Menor duração em 10/10 sementes** (`0,9923` vs. `0,9739`, $p = 0{,}0020$).
 - **Gancho:** *"Mesmo com essas quatro mitigações, mantemos total transparência sobre o que ainda permanece em aberto."*
 

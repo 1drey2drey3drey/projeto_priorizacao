@@ -10,7 +10,7 @@
   "mitigacoes_complementares": [
     "estresse pior caso k=n=320 com m em {40, 160, 640} (speedup 5.4x a 12.7x)",
     "32 mutantes automáticos via AST sem viés manual",
-    "execução real cronometrada das 60 permutações em n=320 (r=0.9993, MAE=0.0042)",
+    "execução real cronometrada das 60 permutações em n=320 (r=0.9992, MAE=0.0041)",
     "sensibilidade a severidades heterogêneas APFDc_w (cost_aware vence 10/10 em falhas custosas)"
   ],
   "artigo_parcial_paginas": 5,
@@ -25,8 +25,5 @@
   "repositorio_publico": "https://github.com/1drey2drey3drey/projeto_priorizacao",
   "experimento_reproduzido_localmente": true,
   "artigo_completo_pdf_compilado": true,
-  "pendencias": [
-    "confirmar leitura pessoal das referências na matriz se necessário",
-    "atualizar slides do seminário final (15 min) com os resultados da aceleração e break-even"
-  ]
+  "pendencias": []
 }

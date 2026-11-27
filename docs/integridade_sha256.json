@@ -1,7 +1,7 @@
 {
   "analyze.py": "8d219234d1a5da7bb879f79edb5bb0d90eac8dac434c1044319437c69ef36307",
-  "artigo/artigo_completo.pdf": "626e01bcad674d097e9faceb22022caf896bd8433b2eef4c2a9b69a4cbc616ea",
-  "artigo/artigo_completo.tex": "280112b31dd8389493c537eb3a07779fe3f61572bff2441401b7ba03fc248831",
+  "artigo/artigo_completo.pdf": "6ff6afbd41d2f8020a28efae7c787476bd00a6e62ce5752d631e874119037ca4",
+  "artigo/artigo_completo.tex": "2472df706048da47f30f19fac2273f0632bf69bf4db6a1147d5a771de15f65b5",
   "data/cases.json": "502a193be4943197a2478fae99fa35f3badbdab047590f2ad8e36daf9c25608b",
   "data/coverage_costs.json": "c7d9643ad02c854f8245aa8548289fdd26fd887cf3b713d84a2a309ae64ba6f1",
   "data/fault_catalog.json": "ea57b0cf62cf2a8fae094adc28dd7d0ff1bc43f53d118bb839c11327951d33e3",
