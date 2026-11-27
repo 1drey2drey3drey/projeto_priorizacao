@@ -1,21 +1,32 @@
 {
-  "testes_automatizados": 6,
-  "testes_aprovados": 6,
+  "testes_automatizados": 18,
+  "testes_aprovados": 18,
   "casos_gerados": 567,
   "defeitos_detectaveis_na_suite_completa": 18,
-  "configuracoes": 300,
+  "mutantes_automaticos_ast_detectaveis": 32,
+  "estrategias": 8,
+  "configuracoes": 400,
+  "equivalencia_ingenuo_vs_acelerado": "100% verificada em todas as 50 instâncias experimentais, 30 execuções de estresse k=n e 60 instâncias aleatórias de teste",
+  "mitigacoes_complementares": [
+    "estresse pior caso k=n=320 com m em {40, 160, 640} (speedup 5.4x a 12.7x)",
+    "32 mutantes automáticos via AST sem viés manual",
+    "execução real cronometrada das 60 permutações em n=320 (r=0.9993, MAE=0.0042)",
+    "sensibilidade a severidades heterogêneas APFDc_w (cost_aware vence 10/10 em falhas custosas)"
+  ],
   "artigo_parcial_paginas": 5,
-  "artigo_completo_paginas": 10,
-  "matriz_pdf_paginas": 14,
-  "slides": 12,
+  "artigo_completo_paginas": 12,
+  "resumo_palavras": 156,
+  "abstract_palavras": 152,
+  "keywords_en_e_pt": true,
+  "emails_autores_incluidos": true,
   "fontes_artigo": 12,
   "artigos_recentes_2022": 3,
   "sistema": "protótipo artificial MiniPedidos",
-  "execucao_nativa_powerpoint_testada": false,
+  "repositorio_publico": "https://github.com/1drey2drey3drey/projeto_priorizacao",
+  "experimento_reproduzido_localmente": true,
+  "artigo_completo_pdf_compilado": true,
   "pendencias": [
-    "autoria e contatos",
-    "validação de leitura pessoal",
-    "reprodução pelos autores",
-    "URL de repositório público"
+    "confirmar leitura pessoal das referências na matriz se necessário",
+    "atualizar slides do seminário final (15 min) com os resultados da aceleração e break-even"
   ]
 }

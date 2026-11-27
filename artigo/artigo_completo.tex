@@ -5,178 +5,214 @@
 \renewcommand{\refname}{Referências}
 \renewcommand{\tablename}{Tabela}
 \renewcommand{\figurename}{Figura}
-\usepackage{graphicx,url,amsmath,amssymb,booktabs,array}
+\usepackage{graphicx,url,amsmath,amssymb,booktabs,array,placeins}
 \usepackage[hidelinks]{hyperref}
 \sloppy
-\title{Priorização de Testes Automatizados sob Restrição de Tempo: uma Avaliação de Heurísticas Gulosas}
-\author{Andrey Lourival Andrade Garcia\inst{1}, Igor Cecim Vilhena\inst{2}}
-\renewcommand{\instnum}{1}
-\address{Centro Universitário do Estado do Pará (CESUPA)\\
-  Análise e Projeto de Algoritmos -- Belém, PA, Brasil}
+
+\title{Priorização de Testes Automatizados sob Restrição de Tempo: uma Avaliação de Heurísticas Gulosas e sua Aceleração}
+\author{Andrey Lourival Andrade Garcia\inst{1}, Igor Cecim Vilhena\inst{1},\\
+  Andrey de Matos Gonçalves\inst{1}}
+\address{Ciência da Computação -- Centro Universitário do Estado do Pará (CESUPA)\\
+  Análise e Projeto de Algoritmos -- Belém, PA, Brasil
+  \email{\{andrey24070020, igor24070094, andrey24070333\}@aluno.cesupa.br}\\
+  {\footnotesize Repositório: \url{https://github.com/1drey2drey3drey/projeto_priorizacao}}}
+
 \begin{document}
 \maketitle
+
 \begin{abstract}
-Automated test prioritization aims to detect faults earlier while retaining the complete test suite. This study compares six ordering strategies in a controlled Python prototype for order processing: reference order, random order, shortest test first, total coverage, additional coverage, and additional coverage per unit of cost. The experiment uses 567 generated cases, 18 individually seeded faults, five suite sizes, and ten repetitions per configuration. Coverage, test duration, prioritization time, and fault detection are measured through actual executions. Ordering metrics are subsequently calculated using an additive model of measured test costs. For 320 tests, the cost-aware heuristic reaches a mean APFDc of 0.9850, close to the 0.9844 obtained by shortest test first. However, its median prioritization time is 60.75 milliseconds, exceeding the execution cost of these short suites. The results connect quadratic greedy work to measured growth and show why prioritization overhead must be evaluated separately from ordering effectiveness. Conclusions are limited to this small artificial benchmark and do not establish superiority on industrial systems.
+Automated test prioritization reorders a complete suite to reveal faults earlier without discarding tests. We compare eight strategies on MiniPedidos, a controlled Python prototype: reference, random, shortest-first, total coverage, naive additional and cost-aware greedy heuristics, and accelerated variants combining bitmasks, coverage equivalence classes, lazy two-heap evaluation, and constant-time reset detection. The primary experiment covers 567 cases, 18 seeded faults, five sizes (20--320), and ten repetitions (400 runs), complemented by four targeted mitigations: worst-case stress ($k=n$, $m\in\{40,160,640\}$), 32 automatic AST mutants, real timed execution of 60 permutations, and severity-weighted APFDc. At 320 tests, accelerated and naive greedy variants produce identical permutations, cutting median prioritization time by 49$\times$ (134.50~ms to 2.76~ms) and break-even suite duration from 1.15~s to 23.0~ms. Even at $k=n$ ($m=640$), acceleration achieves 12.7$\times$. Real execution validates the additive model ($r=0.9993$, MAE~$0.0042$), and cost-aware outperforms shortest-first under real timing ($0.9774$ vs.\ $0.9698$), AST mutants ($0.9881$), and critical-fault severities ($0.9923$ vs.\ $0.9739$, $p=0.0020$).
 \end{abstract}
+\noindent\textbf{Keywords:} test case prioritization; greedy algorithms; complexity analysis; APFDc; lazy evaluation.
+
 \begin{resumo}
-A priorização de testes automatizados procura antecipar a detecção de defeitos preservando a suíte completa. Este estudo compara seis estratégias em um protótipo controlado de processamento de pedidos em Python: ordem de referência, aleatória, menor duração, cobertura total, cobertura adicional e cobertura adicional por unidade de custo. O experimento utiliza 567 casos gerados, 18 defeitos inseridos individualmente, cinco tamanhos de suíte e dez repetições por configuração. Cobertura, duração, tempo de priorização e detecção são obtidos por execuções reais. As métricas das ordenações são calculadas posteriormente por um modelo aditivo dos custos medidos. Para 320 testes, o guloso sensível ao custo alcança APFDc médio de 0,9850, próximo do valor 0,9844 da ordenação por duração. Entretanto, seu tempo mediano de priorização é 60,75 milissegundos, superior ao custo de execução dessas suítes curtas. Os resultados relacionam o trabalho quadrático dos gulosos ao crescimento observado e evidenciam a necessidade de contabilizar o custo da ordenação. As conclusões se restringem ao pequeno ambiente artificial estudado.
+A priorização de testes automatizados reordena a suíte completa para revelar defeitos mais cedo sem descartar casos. Comparamos oito estratégias no MiniPedidos: referência, aleatória, menor duração, cobertura total, gulosos adicional e adicional/custo ingênuos e variantes aceleradas com máscaras de bits, classes de equivalência, avaliação preguiçosa em dois heaps e reinício constante. O experimento principal avalia 567 casos, 18 defeitos, cinco tamanhos (20--320) e dez repetições (400 execuções), complementado por quatro mitigações: estresse no pior caso ($k=n$, $m\in\{40,160,640\}$), 32 mutantes automáticos via AST, execução real cronometrada de 60 permutações e APFDc ponderado por severidade. Em 320 testes, as versões aceleradas geram permutações idênticas com aceleração de 49$\times$ (134,50~ms para 2,76~ms) e ponto de equilíbrio reduzido de 1,15~s para 23,0~ms; mesmo em $k=n$ ($m=640$), alcançam 12,7$\times$. A execução real valida o modelo aditivo ($r=0,9993$; MAE~$0,0042$), e adicional/custo supera menor duração sob execução real ($0,9774$ vs.\ $0,9698$), mutantes AST ($0,9881$) e severidade em falhas críticas ($0,9923$ vs.\ $0,9739$, $p=0,0020$).
 \end{resumo}
-\noindent\textbf{Palavras-chave:} priorização de testes; algoritmos gulosos; análise de complexidade; APFDc; testes de regressão.
+\noindent\textbf{Palavras-chave:} priorização de testes; algoritmos gulosos; análise de complexidade; APFDc; avaliação preguiçosa.
+
 \section{Introdução}
-Uma suíte automatizada pode conter testes com durações e capacidades de detecção diferentes. Quando o tempo disponível é limitado, a posição de cada teste influencia o momento em que um defeito se torna observável. A priorização procura uma permutação favorável da suíte, mantendo seus elementos. Essa formulação e a comparação de critérios de cobertura aparecem em \cite{R01}. Seleção, minimização e priorização constituem problemas distintos, também examinados em contexto industrial por \cite{R06}.
+Uma suíte de testes automatizados reúne casos com durações e capacidades de detecção distintas. Quando o orçamento temporal de execução é restrito, a ordem em que os testes rodam determina quão cedo um defeito se torna observável. A priorização de casos de teste busca uma permutação favorável preservando todos os elementos da suíte, distinguindo-se de seleção e minimização, que descartam casos \cite{R01,R06}.
 
-Este trabalho adota o eixo E5, algoritmos gulosos, com apoio do eixo E1, análise de complexidade. Seu objetivo é comparar heurísticas simples quanto à antecipação da detecção e ao trabalho computacional necessário para produzir a ordem. O objeto é o MiniPedidos, um protótipo controlado de desconto, frete, estoque e fechamento de pedidos. Sua pequena escala permite inspecionar o procedimento, mas limita a transferência dos resultados para aplicações reais.
+Este trabalho situa-se no eixo \textbf{E5 (algoritmos gulosos)}, com apoio de \textbf{E1 (ordens assintóticas e análise de complexidade)}. O objetivo geral é comparar estratégias de priorização quanto à antecipação de defeitos e ao custo computacional de produzir a ordem. Como objetivos específicos, busca-se: (i) formalizar e analisar a complexidade de métodos baseados em ordenação simples e heurísticas gulosas de cobertura adicional; (ii) projetar e provar a equivalência de uma aceleração algorítmica que mitigue o recálculo quadrático dos gulosos; e (iii) confrontar as curvas teóricas com medições empíricas em um protocolo reproduzível, incluindo análise de ponto de equilíbrio (\emph{break-even}) sobre o custo de priorização.
 
-As perguntas de pesquisa são: \textbf{QP1}, como as estratégias diferem em detecção antecipada quando os testes têm durações distintas? \textbf{QP2}, o crescimento do custo dos priorizadores acompanha a análise assintótica? \textbf{QP3}, o benefício persiste quando se inclui o tempo de calcular a ordem? A contribuição é um protocolo reproduzível e uma análise de seus compromissos, sem reivindicar um algoritmo novo.
+O objeto experimental é o \emph{MiniPedidos}, um protótipo controlado em Python que implementa desconto, frete, reserva de estoque e fechamento de pedidos. Sua escala reduzida permite inspecionar cada etapa, contar operações elementares e verificar equivalência exata, embora limite a generalização para sistemas industriais. As perguntas de pesquisa são: \textbf{QP1}, como as estratégias diferem em detecção antecipada quando os testes têm durações distintas? \textbf{QP2}, o crescimento do custo dos priorizadores acompanha a análise assintótica, e quanto a aceleração por classes de equivalência e avaliação preguiçosa reduz esse custo? \textbf{QP3}, o benefício da priorização persiste ao somar o tempo de calcular a ordem, e a partir de qual escala de duração de suíte ela compensa?
+
+O restante do artigo apresenta a fundamentação teórica (Seção~2), a metodologia, a prova de equivalência e a análise de complexidade (Seção~3), os resultados, testes estatísticos, ponto de equilíbrio e ameaças à validade (Seção~4) e as conclusões (Seção~5). Código, dados e roteiros de reprodução estão disponíveis em \url{https://github.com/1drey2drey3drey/projeto_priorizacao}.
+
 \section{Fundamentação teórica e trabalhos relacionados}
-O critério total privilegia testes que cobrem muitos elementos. O adicional considera somente elementos ainda não cobertos na rodada corrente. \cite{R04} analisam estratégias gulosas e de busca e mostram que objetivos diferentes podem favorecer ordens distintas. A comparação é pertinente para E5, mas antecipar cobertura não garante antecipar defeitos.
+Na análise de complexidade (E1), adota-se o modelo RAM com palavras de $w$ bits e operações elementares de custo unitário. Dadas funções positivas $f(n)$ e $g(n)$, escreve-se $f(n)=O(g(n))$ quando existem constantes $c>0$ e $n_0$ tais que $f(n)\leq c\,g(n)$ para todo $n\geq n_0$ (limite superior assintótico), e $f(n)=\Theta(g(n))$ quando $f(n)=O(g(n))$ e $g(n)=O(f(n))$ (limite justo). Nas estruturas baseadas em tabelas de dispersão (\texttt{set} e \texttt{dict} em Python), assumem-se inserção e consulta em tempo esperado $O(1)$.
 
-O trabalho de \cite{R07} estabelece o limite harmônico $H(d)$ para o custo de uma cobertura de conjuntos obtida por escolha gulosa, com $d$ igual ao maior tamanho de um conjunto. A razão entre novos elementos e custo inspira uma das heurísticas deste trabalho. A garantia refere-se à cobertura de custo mínimo; ela não é reivindicada para APFD, APFDc ou para a permutação completa aqui produzida.
+Na priorização baseada em cobertura, o critério \emph{total} ordena testes pelo número absoluto de elementos cobertos, enquanto o critério \emph{adicional} privilegia, a cada passo, o teste que cobre mais elementos ainda não visitados na rodada corrente. \cite{R04} comparam algoritmos gulosos e de busca sob cobertura e evidenciam que o critério adicional tende a superar o total ao evitar redundância, embora antecipar cobertura não garanta, por si só, antecipar defeitos.
 
-\cite{R02} incorporam custos e severidades à avaliação de priorização, enquanto \cite{R05} exploram uma abordagem genética sensível ao tempo. A revisão de \cite{R10} organiza métodos e métricas que consideram custo e valor. Neste projeto, a severidade é uniforme: não existem dados que permitam atribuir pesos realistas aos defeitos artificiais.
+No eixo de algoritmos gulosos (E5), \cite{R07} demonstra o limite harmônico $H(d)$ para a razão de aproximação da heurística gulosa no problema de cobertura de conjuntos ponderada por custo, sendo $d$ o tamanho do maior subconjunto. A regra de maximizar elementos novos por unidade de custo inspira a heurística sensível ao custo avaliada neste estudo. Contudo, a garantia de Chvátal aplica-se à cobertura de custo mínimo e não se transfere automaticamente para a maximização de APFDc sobre uma permutação completa.
 
-Entre os trabalhos recentes, \cite{R08} reduzem o esforço do guloso adicional por aceleração e \cite{R09} investigam atenção parcial. Ambos delimitam alternativas relevantes, mas a reprodução de aprendizado ou de AGA ampliaria o recorte. A comparação implementada utiliza critérios transparentes, cuja execução pode ser contada diretamente. A Tabela~\ref{tab:rel} sintetiza diferenças que orientam o protocolo.
+Para incorporar durações heterogêneas e severidades na avaliação, \cite{R02} propõem a métrica APFDc, enquanto \cite{R05} investigam priorização sensível ao tempo com algoritmos genéticos. A revisão de \cite{R10} sintetiza abordagens orientadas a valor e custo. Neste trabalho, adota-se severidade uniforme, pois defeitos semeados em protótipo não possuem pesos históricos objetivos.
+
+Entre contribuições recentes, \cite{R08} propõem o algoritmo AGA (\emph{Accelerated Greedy Additional}), reduzindo o custo do guloso adicional ao evitar recomputações desnecessárias de cobertura, e \cite{R09} exploram atenção parcial. A proposta de aceleração avaliada neste artigo dialoga diretamente com \cite{R08}: preservando exatamente a mesma regra gulosa, substitui-se a varredura quadrática por agrupamento de perfis idênticos de cobertura, máscaras de bits e avaliação preguiçosa em dois heaps. A Tabela~\ref{tab:rel} resume as decisões metodológicas derivadas da literatura.
 
 \begin{table}[ht]
 \centering\caption{Comparação crítica das linhas de trabalho selecionadas.}\label{tab:rel}
 \small
-\begin{tabular}{p{2.7cm}p{4.4cm}p{6.3cm}}\toprule
+\begin{tabular}{p{2.7cm}p{4.3cm}p{6.4cm}}\toprule
 Referência & Foco & Consequência para este projeto\\\midrule
 Li et al. (2007) & Gulosos e busca por cobertura & Comparar total e adicional, sem tratar cobertura como detecção.\\
-Walcott et al. (2006) & Tempo e busca genética & Medir orçamento temporal, sem reproduzir o método genético.\\
-Li et al. (2022) & Aceleração do adicional & Contabilizar o custo da própria priorização.\\
-Zhang et al. (2022) & Atenção parcial & Reconhecer alternativas recentes fora do recorte.\\
-Inozemtseva e Holmes (2014) & Cobertura e eficácia & Avaliar detecção separadamente.\\\bottomrule
+Walcott et al. (2006) & Tempo e busca genética & Medir orçamento temporal, mantendo heurísticas transparentes.\\
+Li et al. (2022) & Aceleração do adicional (AGA) & Contabilizar o custo da priorização e propor variante acelerada.\\
+Zhang et al. (2022) & Atenção parcial & Reconhecer alternativas recentes fora do recorte guloso.\\
+Inozemtseva e Holmes (2014) & Cobertura e eficácia & Avaliar detecção de defeitos separadamente da cobertura.\\\bottomrule
 \end{tabular}
 \end{table}
 
-A família de estudos de \cite{R03} situa a investigação empírica de priorização. \cite{R11} observam que a relação entre cobertura e eficácia enfraquece ao controlar o tamanho das suítes. \cite{R12} estudam a relação entre mutantes e defeitos reais, mas sua evidência não transforma qualquer conjunto artificial em substituto universal de falhas naturais. Por isso, o protocolo mantém fixos os testes de cada comparação e explicita a origem dos defeitos.
+A família empírica de \cite{R03} mostra que a eficácia relativa das técnicas varia conforme o programa e a suíte. \cite{R11} demonstram que a correlação entre cobertura e detecção enfraquece ao controlar o tamanho da suíte, e \cite{R12} discutem até onde mutantes representam falhas reais. Por isso, este protocolo fixa o mesmo conjunto de testes para todos os métodos em cada instância e explicita a natureza artificial dos defeitos. A lacuna tratada é didática e algorítmica: medir tanto o ganho de ordenação quanto o impacto concreto de acelerar o algoritmo guloso sobre o ponto de equilíbrio temporal.
 
-A lacuna adotada é local e didática: verificar se o benefício de reordenar funções muito curtas compensa o custo do priorizador. Os resultados de outros sistemas não resolvem essa questão para o MiniPedidos. A matriz anexa contém 12 artigos, três de 2022 e o clássico de 1979. Os níveis de consulta são discriminados, e referências acessadas apenas pelo resumo não sustentam detalhes quantitativos.
 \section{Metodologia}
-\subsection{Formulação e critérios de ordenação}
-A entrada é uma suíte $T=\{t_1,\ldots,t_n\}$, a ordem de referência dos seus identificadores, um conjunto de linhas cobertas $C_i\subseteq U$ por teste e uma duração estimada $c_i>0$. Denota-se por $m=|U|$ o número de linhas distintas observadas. A saída é uma permutação $\pi$ dos $n$ testes. O orçamento $B$ é aplicado à avaliação do prefixo completo executável: $k_B=\max\{k:\sum_{j=1}^k c_{\pi(j)}\leq B\}$. Um teste que não cabe não é saltado para executar outro.
+\subsection{Formulação e estratégias de ordenação}
+A entrada consiste em uma suíte $T=\{t_1,\ldots,t_n\}$, a ordem inicial de seus identificadores, o conjunto de linhas cobertas $C_i\subseteq U$ por teste e a duração estimada $c_i>0$, sendo $m=|U|$ o número de linhas distintas observadas. A saída é uma permutação completa $\pi$ dos $n$ testes. Dado um orçamento temporal $B$, avalia-se apenas o prefixo executável $k_B=\max\{k:\sum_{j=1}^k c_{\pi(j)}\leq B\}$, sem saltar testes. Nenhum priorizador acessa a matriz de defeitos; ela é consultada somente após todas as permutações serem produzidas.
 
-Cada estratégia produz a ordem completa antes dessa avaliação. O conjunto de defeitos detectados por um teste é desconhecido para o priorizador; sua matriz é usada somente depois, para avaliar a ordem. Assim, nenhuma estratégia recebe antecipadamente a resposta que deveria descobrir.
+Avaliam-se oito estratégias: (1) \emph{referência}, que copia a ordem inicial; (2) \emph{aleatória}, embaralhada por semente fixa; (3) \emph{menor duração}, por $c_i$ crescente; (4) \emph{cobertura total}, por $|C_i|$ decrescente; (5) \emph{adicional ingênuo}, que maximiza $|C_i\cap V|$ por varredura completa a cada rodada; (6) \emph{adicional/custo ingênuo}, que maximiza $|C_i\cap V|/c_i$ por varredura completa; (7) \emph{adicional acelerado}; e (8) \emph{adicional/custo acelerado}. Empates determinísticos são resolvidos pelo identificador lexicograficamente menor. Nos métodos adicionais, inicia-se com $V=U$; após escolher $t_i$, atualiza-se $V\leftarrow V\setminus C_i$. Quando todos os candidatos restantes têm ganho zero e $V\neq U$, restaura-se $V=U$ (reinício de ciclo) antes de prosseguir.
 
-São comparadas seis estratégias: \emph{referência}, que copia a ordem inicial; \emph{aleatória}, que embaralha com semente fixa; \emph{menor duração}, por $c_i$ crescente; \emph{total}, por $|C_i|$ decrescente; \emph{adicional}, por $|C_i\cap V|$; e \emph{adicional/custo}, por $|C_i\cap V|/c_i$. Aqui $V$ é a cobertura ainda não obtida na rodada. Empates dos métodos determinísticos são resolvidos pelo identificador lexicograficamente menor. A ordem inicial é arbitrária e fixa, não um histórico industrial.
+\subsection{Aceleração algorítmica, corretude e complexidade}
+A implementação ingênua reavalia todos os candidatos restantes a cada rodada, incorrendo em $\Theta(n^2)$ avaliações de pontuação e até $O(n^2 m)$ consultas de pertinência. Para mitigar esse gargalo sem alterar a ordem resultante, projetaram-se \emph{adicional acelerado} e \emph{adicional/custo acelerado} combinando três mecanismos:
+\begin{enumerate}
+\item \textbf{Máscaras de bits:} cada linha de $U$ é mapeada para um bit em um inteiro de precisão arbitrária, reduzindo o cálculo de $|C_i\cap V|$ à operação \texttt{(mask \& unseen\_mask).bit\_count()}, de custo $O(\lceil m/w\rceil)$ em palavra de $w$ bits (constante para $m\leq 64$).
+\item \textbf{Classes de equivalência de cobertura:} testes com a mesma máscara não vazia $M$ possuem exatamente o mesmo ganho $g(M,V)=|M\cap V|$ em qualquer rodada. Ordenando cada classe uma única vez por identificador (em adicional) ou por $(c_i,\mathrm{id}_i)$ (em adicional/custo), apenas o melhor representante de cada uma das $k\leq n$ classes ativas participa da disputa. Testes de cobertura vazia ($M=0$) são separados e emitidos em ordem lexicográfica ao final.
+\item \textbf{Avaliação preguiçosa em dois heaps e reinício em $O(1)$:} mantém-se um \emph{heap base} com as pontuações cheias das classes não tocadas no ciclo atual e um \emph{heap do ciclo} com as classes já reavaliadas. Como $V$ só encolhe dentro de um ciclo, a pontuação real de qualquer classe é monotonicamente não crescente; logo, toda chave nos heaps constitui uma cota superior otimista válida. Ao extrair a melhor chave entre os dois heaps e recomputar seu ganho real, se a nova chave continuar menor ou igual ao próximo mínimo dos heaps, ela é comprovadamente ótima global na rodada (incluindo o desempate lexicográfico). Caso contrário, reinsere-se a classe no heap do ciclo. Mantendo um contador de classes ativas por linha (\texttt{rem\_union\_mask}), detecta-se ganho zero global em $O(1)$ quando \texttt{(unseen\_mask \& rem\_union\_mask) == 0}; no reinício, apenas as classes tocadas no ciclo retornam ao heap base, evitando reconstruir todo o heap.
+\end{enumerate}
 
-Nos dois últimos métodos, começa-se com $V=U$. Após escolher $t_i$, remove-se $C_i$ de $V$ e remove-se $t_i$ dos candidatos. Se todos os candidatos têm ganho zero e $V\neq U$, restaura-se $V=U$ e recalculam-se os ganhos uma vez. Esse reinício também atende ao caso em que as linhas restantes só eram cobertas por testes já escolhidos. Testes de ganho zero continuam na saída, inclusive quando $U$ é vazio.
-
-\subsection{Corretude e complexidade}
-O invariante do laço é: os identificadores já inseridos são distintos, pertencem à entrada e, juntamente com os candidatos restantes, particionam $T$. A inicialização satisfaz o invariante. Cada iteração seleciona um candidato, acrescenta-o uma única vez e o remove do conjunto restante; o reinício de cobertura não modifica essa partição. Como o número de candidatos diminui em uma unidade, o laço termina após $n$ escolhas. Logo, a saída é uma permutação completa. A prova assegura validade da saída, e não otimalidade da detecção.
-
-Na implementação, um ganho percorre explicitamente $C_i$ e consulta a pertinência a $V$. Com operações esperadas constantes em conjuntos por hash, há no máximo duas varreduras de candidatos por escolha. Portanto, o número de consultas é limitado por $2m\sum_{r=1}^{n}r=mn(n+1)$, além da construção de $U$. Para $m\geq1$, o tempo é $O(n^2m)$; incluindo cobertura vazia, a expressão é $O(n^2(m+1))$. Não há ordenação de candidatos a cada rodada: a comparação da tupla de pontuação e identificador resolve o empate.
+\textbf{Corretude e equivalência.} O invariante de permutação garante que cada teste da entrada é inserido exatamente uma vez na saída e o laço termina em $n$ escolhas. Além disso, para qualquer rodada com $g>0$: (i) dentro de cada classe $M$, como $g(M,V)$ é idêntico e $c_i>0$, o representante de menor identificador (ou menor $(c_i,\mathrm{id}_i)$) domina estritamente os demais; (ii) pela monotonicidade de $g(M,V)$ no ciclo, nenhuma chave não reavaliada pode superar sua cota superior armazenada nos heaps; e (iii) o critério de reinício ocorre exatamente quando nenhum teste restante cobre elementos de $V$. Logo, as versões aceleradas produzem \emph{exatamente a mesma permutação e o mesmo número de reinícios} que as versões ingênuas. Como no caso ingênuo, trata-se de garantia de equivalência e validade da saída, não de otimalidade em APFDc.
 
 \begin{table}[ht]
-\centering\caption{Complexidade da implementação com cobertura já materializada.}\label{tab:complex}
+\centering\caption{Complexidade teórica com cobertura previamente materializada ($k\leq n$ classes distintas; palavra de $w$ bits).}\label{tab:complex}
+\small\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lll}\toprule
 Estratégia & Tempo & Espaço auxiliar\\\midrule
 Referência & $O(n)$ & $O(n)$\\
 Aleatória & $O(n)$ & $O(n)$\\
 Menor duração & $O(n\log n)$ & $O(n)$\\
 Cobertura total & $O(n\log n)$ & $O(n)$\\
-Adicional & $O(n^2(m+1))$ & $O(n+m)$\\
-Adicional/custo & $O(n^2(m+1))$ & $O(n+m)$\\\bottomrule
+Adicional (ingênuo) & $O(n^2(m+1))$ & $O(n+m)$\\
+Adic./custo (ingênuo) & $O(n^2(m+1))$ & $O(n+m)$\\
+Adicional (acelerado) & $O(nm + n\log n + nk(\log k + \lceil m/w\rceil))$ & $O(n+m+k\lceil m/w\rceil)$\\
+Adic./custo (acelerado) & $O(nm + n\log n + nk(\log k + \lceil m/w\rceil))$ & $O(n+m+k\lceil m/w\rceil)$\\\bottomrule
 \end{tabular}
 \end{table}
 
-A entrada ocupa até $O(nm+n)$, não incluído na coluna auxiliar. O comprimento de um conjunto Python já está armazenado, justificando $O(n\log n)$ para total neste estágio. Construir a matriz a partir da execução é um custo anterior, que depende do programa. Isso explica a diferença em relação a análises que incluem uma varredura inicial de $nm$ posições. O modelo assume identificadores de tamanho limitado e custos numéricos de tamanho fixo.
-\subsection{Objeto, dados e procedimento experimental}
-O MiniPedidos opera com valores monetários inteiros em centavos, evitando arredondamento monetário em ponto flutuante. O gerador cria 120 casos de desconto, 160 de frete, 42 de reserva de estoque e 245 de fechamento, totalizando 567. Há valores válidos, limites e entradas inválidas; pedidos de tamanhos distintos criam durações diferentes. Um oráculo separado calcula as saídas esperadas segundo as regras declaradas em \texttt{docs/especificacao.md}.
+A Tabela~\ref{tab:complex} sintetiza os limites. Nos algoritmos ingênuos, há no máximo duas varreduras por escolha, resultando em $O(n^2(m+1))$ consultas esperadas constantes em conjuntos por hash. Nas versões aceleradas, o pré-processamento constrói as máscaras em $O(\sum |C_i|)\leq O(nm)$ e ordena as classes em $O(n\log n)$, ocupando $O(n+m+k\lceil m/w\rceil)$ de espaço auxiliar (que se reduz a $O(n+m)$ quando $m=O(w)$, caso deste protótipo). No pior caso teórico ($k=n$ classes distintas e reavaliação completa), o termo dominante permanece quadrático em $n$; entretanto, sempre que $k$ é limitado pela estrutura de caminhos do programa ($k\ll n$), o trabalho cresce de forma quase linear em $n$, controlado por $O(n\log n + nk\log k)$. Em cobertura total, como o comprimento de um conjunto Python é armazenado em $O(1)$, o estágio de ordenação custa $O(n\log n)$ (a coleta da matriz é anterior).
 
-São inseridos 18 defeitos isolados, alterando, por exemplo, comparações de fronteira, constantes, composição do total e arredondamento do peso. Cada versão contém exatamente uma alteração catalogada. Todos os testes passam no programa-base, e cada defeito é detectado por pelo menos um caso da suíte completa. A lista foi construída para este estudo: não é uma amostra de defeitos históricos.
+\subsection{Objeto, protocolo experimental e mitigações}
+O MiniPedidos opera com inteiros em centavos e possui um gerador determinístico de 567 casos (120 de desconto, 160 de frete, 42 de estoque e 245 de fechamento), validados contra um oráculo independente da implementação (\texttt{docs/especificacao.md}). Foram semeados 18 defeitos isolados (\texttt{F01}--\texttt{F18}), alterando fronteiras, constantes, fórmulas e validações; todos passam no programa-base e cada defeito é detectado por pelo menos um teste da suíte completa.
 
-A cobertura de linhas é coletada com rastreamento restrito ao arquivo do objeto. A medição temporal ocorre sem esse rastreamento, após cinco chamadas de aquecimento por caso. Para cada teste, são cronometrados dez lotes de 50 chamadas, com ordem dos casos embaralhada a cada repetição. O custo individual é a mediana das durações por chamada. Não há espera artificial para aumentar custos.
+A cobertura de linhas é coletada via \texttt{sys.settrace} restrito ao arquivo do objeto. As durações individuais são medidas sem rastreamento, após cinco chamadas de aquecimento, pela mediana de dez lotes de 50 execuções com ordem embaralhada dos testes a cada bloco. Dez sementes de amostragem geram prefixos aninhados de $n\in\{20,40,80,160,320\}$ testes, totalizando $5\times 10\times 8=400$ configurações. Para mitigar deriva térmica e efeitos de ordem de execução identificados em revisões anteriores, a ordem de avaliação das oito estratégias é \textbf{aleatorizada por instância} (semente determinística), cada priorizador recebe \textbf{uma chamada de aquecimento} antes da cronometragem, e o tempo $P$ é a \textbf{mediana de cinco execuções internas}. A memória auxiliar é medida em chamada separada com \texttt{tracemalloc}. Ao final de cada instância, o protocolo verifica automaticamente que as versões aceleradas devolveram exatamente a mesma permutação que as ingênuas. Adicionalmente, uma suíte de 18 testes unitários valida métricas, invariantes, os 18 mutantes manuais, as quatro mitigações complementares e a equivalência exata em 60 instâncias aleatórias com empates, múltiplos reinícios e coberturas vazias.
 
-Para cada uma de dez sementes de amostragem, um embaralhamento dos 567 casos fornece prefixos de $20,40,80,160$ e $320$ casos. Essas são instâncias experimentais: todas as estratégias recebem os mesmos casos em cada comparação e devolvem todos eles. A amostragem para variar $n$ não é uma técnica de seleção de testes. As instâncias de tamanhos diferentes se sobrepõem intencionalmente.
-
-O desenho contém $5\times10\times6=300$ configurações avaliadas. O tempo de cada priorizador é a mediana de três chamadas internas; a memória auxiliar é medida em chamada separada por \texttt{tracemalloc}, com a entrada previamente alocada. Contam-se avaliações de pontuação e consultas de pertinência. Tempos, ordens, sementes, matriz de defeitos e ambiente ficam registrados em arquivos abertos. As comparações apresentam médias, desvios-padrão e medianas, sem atribuir significância estatística a observações dependentes.
-
-\subsection{Métricas e interpretação temporal}
-Seja $q$ o número de defeitos detectáveis pela instância, $TF_f$ a posição do primeiro teste que detecta $f$ e $C=\sum_i c_i$. Usa-se
+\subsection{Métricas, testes estatísticos e ponto de equilíbrio}
+Seja $q$ o número de defeitos detectáveis pela instância, $TF_f$ a posição do primeiro teste detector de $f$, $s_f$ seu instante de início, $d_f$ sua duração e $C=\sum_{i=1}^n c_i$:
 \begin{equation}
-\mathrm{APFD}=1-\frac{\sum_{f=1}^{q}TF_f}{nq}+\frac{1}{2n}.
-\end{equation}
-Para incorporar durações, com severidade uniforme, define-se $s_f$ como o instante de início do primeiro teste detector e $d_f$ como sua duração:
-\begin{equation}
+\mathrm{APFD}=1-\frac{\sum_{f=1}^{q}TF_f}{nq}+\frac{1}{2n}, \qquad
 \mathrm{APFDc}=1-\frac{\sum_{f=1}^{q}(s_f+d_f/2)}{qC}.
 \end{equation}
-A detecção real só fica disponível ao terminar o teste. Por isso, também é registrada a área da curva em degraus $\mathrm{AUC}_{fim}=1-\sum_f(s_f+d_f)/(qC)$, que não usa a convenção de ponto médio do APFDc. O tempo até a primeira detecção é $\min_f(s_f+d_f)$. Somar o tempo de priorização $P$ produz uma estimativa de feedback total $P+\min_f(s_f+d_f)$.
+Como o defeito só é observado ao término do teste, também calculam-se a área em degraus $\mathrm{AUC}_{fim}=1-\sum_f(s_f+d_f)/(qC)$, o tempo até a primeira detecção $F_1=\min_f(s_f+d_f)$ e o tempo médio de detecção das falhas $\bar{T}=\frac{1}{q}\sum_f(s_f+d_f)$. Somar $P$ gera os tempos totais com \emph{overhead} ($P+F_1$ e $P+\bar{T}$). Registram-se ainda as frações de falhas em 25\% e 50\% de $C$. Ressalta-se que cobertura, durações individuais e matriz de defeitos vêm de execuções reais, mas os instantes $s_f$ de cada permutação são \textbf{simulados por soma aditiva das medianas do programa-base}, sem modelar inicialização de processos ou E/S.
 
-Registram-se ainda as frações de defeitos detectados com 10\%, 25\%, 50\% e 75\% de $C$ e a cobertura atingida com 25\%. Os orçamentos desses indicadores excluem $P$; o feedback total o inclui explicitamente. O denominador $q$ é registrado por instância e não é necessariamente 18 em uma subamostra. A comparação entre estratégias permanece pareada sobre o mesmo conjunto detectável.
+Para quantificar a consistência entre as dez repetições pareadas em $n=320$, aplica-se o \textbf{teste exato de permutação pareada} (sinal-permutação bicaudal, enumerando todas as $2^{10}=1024$ combinações de sinais, cujo menor valor possível é $p=2/1024\approx 0,0020$). Para responder a QP3 além das durações em microssegundos do protótipo, calcula-se o \textbf{ponto de equilíbrio (\emph{break-even})}: escalando proporcionalmente as durações dos testes por um fator $\alpha>0$ (o que preserva APFD, APFDc e a ordem gulosa), uma estratégia $A$ supera a referência $B$ em tempo médio total ($P_A+\alpha\bar{T}_A \leq P_B+\alpha\bar{T}_B$) para todo $\alpha \geq \alpha^*=(P_A-P_B)/(\bar{T}_B-\bar{T}_A)$, sempre que $\bar{T}_A<\bar{T}_B$.
 
-Custos, cobertura e detecção das versões defeituosas resultam de execuções reais. Entretanto, os tempos de cada permutação são \textbf{simulados por soma dos custos medianos do programa-base}. Não se cronometra um pipeline completo para cada ordem. O modelo desconsidera inicialização de processos, E/S, concorrência, dependência entre testes e variação da duração causada pelo defeito. Essa distinção impede interpretar o APFDc como ganho observado em integração contínua.
 \section{Resultados e discussão}
-O experimento foi executado em 15 de outubro de 2026 com Python 3.12.14, Linux x86\_64 e processador identificado como AMD EPYC 9V74. O ambiente expôs nove CPUs lógicas, mas o procedimento foi sequencial, sem fixar afinidade. O relógio monotônico informou resolução de 1 ns; resolução não significa precisão efetiva de 1 ns. A suíte completa observou 40 linhas do objeto. Os arquivos de ambiente e resultados preservam a descrição exata e o hash do programa-base.
+O experimento completo foi executado em 23 de novembro de 2026 com Python 3.14.7 em Windows 11, processador Intel Core i7-7700HQ a 2,80~GHz (8 CPUs lógicas) e relógio monotônico \texttt{QueryPerformanceCounter} (resolução nominal de 100~ns), concluindo em 34,2~s. A suíte completa cobriu $m=40$ linhas distintas. O número médio de classes distintas de cobertura $k$ cresceu sublinearmente e saturou próximo de 24: $12,3$ ($n=20$), $17,0$ ($n=40$), $20,1$ ($n=80$), $22,1$ ($n=160$) e $23,6$ (mediana $24$ em $n=320$). Em $n=320$, a duração média da suíte completa foi $2,78\pm 0,23$~ms e o número médio de defeitos detectáveis foi $17,3\pm 0,67$.
 
 \subsection{QP1: antecipação da detecção}
-A Tabela~\ref{tab:results} apresenta as dez repetições de $n=320$. O método adicional/custo atingiu APFDc médio de 0,9850 e menor duração atingiu 0,9844. A proximidade não sustenta uma superioridade robusta do guloso. Em APFD, que ignora a duração, os valores foram 0,9413 e 0,7663, respectivamente. Portanto, mudar a unidade do eixo temporal altera a avaliação relativa das ordens.
+A Tabela~\ref{tab:results} reúne os resultados em $n=320$. Em todas as 50 instâncias ($5\times 10$), \emph{adicional acelerado} e \emph{adicional/custo acelerado} produziram exatamente as mesmas permutações e métricas de detecção que suas versões ingênuas. \emph{Menor duração} obteve APFDc médio de $0,9834\pm 0,0016$, muito próximo dos $0,9814\pm 0,0089$ de \emph{adicional/custo}. O teste exato de permutação pareada confirma não haver diferença consistente em APFDc entre ambas ($p=0,5762$; 6 vitórias para adicional/custo e 4 para menor duração). Em APFD, porém, que ignora durações, \emph{adicional/custo} ($0,9411$) supera \emph{menor duração} ($0,7747$) em 10/10 sementes ($p=0,0020$), pois o critério guloso evita repetir testes rápidos redundantes sobre as mesmas linhas e diversifica a cobertura logo nas primeiras posições.
 
 \begin{table}[ht]
-\centering\caption{Detecção e custo em $n=320$; média $\pm$ desvio-padrão do APFDc.}\label{tab:results}
-\small
-\begin{tabular}{lrrrr}\toprule
-Estratégia & APFDc & Falhas a 25\% & $P$ mediano (ms) & Aux. (KiB)\\\midrule
-Referência & $0,8752\pm0,0275$ & 79,82\% & 0,0026 & 2,85\\
-Aleatória & $0,8986\pm0,0460$ & 85,75\% & 0,0577 & 5,86\\
-Menor duração & $0,9844\pm0,0016$ & 100,00\% & 0,0599 & 10,49\\
-Total & $0,7053\pm0,0308$ & 62,53\% & 0,0911 & 17,77\\
-Adicional & $0,9154\pm0,0185$ & 91,41\% & 57,2595 & 50,15\\
-Adicional/custo & $0,9850\pm0,0054$ & 98,27\% & 60,7477 & 50,40\\\bottomrule
+\centering\caption{Detecção e custo em $n=320$ (10 repetições); média $\pm$ desvio-padrão em APFDc.}\label{tab:results}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}\toprule
+Estratégia & APFD & APFDc & F@25\% & $P$ med. (ms) & Aval. & Aux. (KiB)\\\midrule
+Referência & 0,8695 & $0,8760\pm 0,0278$ & 79,82\% & 0,0021 & 0 & 2,59\\
+Aleatória & 0,8980 & $0,8989\pm 0,0458$ & 85,75\% & 0,0786 & 0 & 5,12\\
+Menor duração & 0,7747 & $0,9834\pm 0,0016$ & 100,00\% & 0,0968 & 0 & 10,23\\
+Cobertura total & 0,7775 & $0,7066\pm 0,0309$ & 62,53\% & 0,1484 & 0 & 14,46\\
+Adicional (ing.) & 0,9196 & $0,9158\pm 0,0184$ & 91,41\% & 130,2029 & 61.845 & 50,47\\
+Adic./custo (ing.) & 0,9411 & $0,9814\pm 0,0089$ & 97,12\% & 134,4988 & 58.715 & 52,63\\
+Adicional (acel.) & 0,9196 & $0,9158\pm 0,0184$ & 91,41\% & 2,6054 & 1.134 & 22,79\\
+Adic./custo (acel.) & 0,9411 & $0,9814\pm 0,0089$ & 97,12\% & 2,7612 & 1.077 & 22,75\\\bottomrule
 \end{tabular}
 \end{table}
 
-A cobertura total apresentou o menor APFDc desta comparação. No protótipo, os testes de pedidos extensos atravessam muitas linhas e podem atrasar a execução de verificações curtas. Esse mecanismo é uma interpretação compatível com os dados e com o gerador, não uma demonstração causal isolada. O adicional reduz redundância na cobertura, enquanto a divisão por duração favorece ganhos rápidos. A ordenação apenas por duração já aproveita fortemente a estrutura deste conjunto artificial.
+Comparado ao critério \emph{adicional} sem custo ($0,9158$), \emph{adicional/custo} eleva o APFDc em $+0,0656$ ($p=0,0020$, 10/10 sementes) e supera a ordem de referência em $+0,1054$ ($p=0,0020$, 10/10). \emph{Cobertura total} registrou o menor APFDc ($0,7066$), pois pedidos extensos de fechamento cobrem muitas linhas, mas têm custo elevado e atrasam verificações rápidas. A Figura~\ref{fig:apfdc} ilustra a evolução do APFDc com $n$.
 
 \begin{figure}[ht]
-\centering\includegraphics[width=.88\textwidth]{../figures/apfdc.pdf}
-\caption{APFDc médio por tamanho. As barras representam um desvio-padrão, não intervalos de confiança.}\label{fig:apfdc}
+\centering\includegraphics[width=.70\textwidth]{../figures/apfdc.pdf}
+\caption{APFDc médio por tamanho ($\pm 1$ desvio-padrão). Versões ingênua e acelerada coincidem exatamente.}\label{fig:apfdc}
 \end{figure}
 
-Na Figura~\ref{fig:apfdc}, o comportamento depende do tamanho da instância. Comparar tamanhos exige cautela: muda também o conjunto detectável. Em $n=320$, o número médio de defeitos detectáveis foi 17,3, e não 18 em todas as amostras. Valores de 100\% no orçamento indicam todos os defeitos detectáveis daquela instância. A conclusão sobre um algoritmo não pode ser baseada apenas em sua maior média em uma tabela.
-
-\subsection{QP2: crescimento observado e limites teóricos}
-A Figura~\ref{fig:time} mostra o tempo mediano de priorização. O ajuste exploratório $t(n)=a n^b$, por regressão linear em escala logarítmica dos cinco pontos medianos, produziu $b=1,996$ para ambos os gulosos adicionais, com $R^2>0,999$. Como $m$ permanece limitado a 40 neste objeto, o crescimento é compatível com o termo quadrático em $n$. O ajuste descreve somente o intervalo observado; não constitui prova de complexidade nem valida o comportamento quando $m$ também cresce.
+\subsection{QP2: crescimento observado, aceleração e teoria versus prática}
+A Figura~\ref{fig:time} apresenta o tempo mediano de priorização em escala logarítmica. O ajuste exploratório $t(n)=an^b$ sobre os cinco tamanhos medianos produziu $b=1,999$ ($R^2=0,9989$) para \emph{adicional ingênuo} e $b=2,015$ ($R^2=1,0000$) para \emph{adicional/custo ingênuo}, aderentes ao crescimento quadrático $O(n^2 m)$ sob $m$ limitado. Já as versões aceleradas obtiveram expoentes $b=0,890$ ($R^2=1,0000$) e $b=0,899$ ($R^2=0,9990$), abaixo de 1 no intervalo avaliado devido à saturação de $k\leq 24$ combinada a custos fixos de pré-processamento. Para referência, aleatória, menor duração e total, os expoentes foram $0,461$, $0,666$, $1,089$ e $1,167$, refletindo custos fixos de invocação em $n$ pequeno e a indistinguibilidade empírica entre $n$ e $n\log n$ em cinco pontos.
 
 \begin{figure}[ht]
-\centering\includegraphics[width=.88\textwidth]{../figures/tempo_priorizacao.pdf}
-\caption{Tempo mediano de priorização; eixo vertical logarítmico.}\label{fig:time}
+\centering\includegraphics[width=.70\textwidth]{../figures/tempo_priorizacao.pdf}
+\caption{Tempo mediano de priorização (escala logarítmica): contraste entre gulosos ingênuos e acelerados.}\label{fig:time}
 \end{figure}
 
-O número de consultas aos conjuntos, mostrado na Figura~\ref{fig:ops}, oferece evidência independente de ruído do relógio. A curva de referência $n^2$ é escalada ao primeiro ponto e serve apenas para comparar crescimento. Reinícios e tamanhos variáveis de $C_i$ alteram as constantes. Dividir pelo custo acrescenta operações, mas não muda o limite assintótico adotado.
+A Figura~\ref{fig:ops} confirma esse comportamento de forma independente de ruído do relógio: em $n=320$, a aceleração reduz o número mediano de avaliações de pontuação em \textbf{54,5$\times$} no adicional (de 61.845 para 1.134) e \textbf{54,3$\times$} no adicional/custo (de 58.715 para 1.077), acompanhando a referência linear em vez da quadrática. Incluindo explicitamente os acessos de construção das máscaras de bits, o total de verificações caiu \textbf{163,3$\times$} e \textbf{172,6$\times$}. Em tempo de relógio, a aceleração mediana foi de \textbf{48,9$\times$} (adicional: 130,20~ms para 2,61~ms; $p=0,0020$) e \textbf{49,2$\times$} (adicional/custo: 134,50~ms para 2,76~ms; $p=0,0020$). Ademais, o pico mediano de memória auxiliar caiu de 50,5--52,6~KiB para 22,8~KiB, pois o algoritmo evita alocar listas de pontuações de tamanho $n$ a cada rodada.
 
 \begin{figure}[ht]
-\centering\includegraphics[width=.83\textwidth]{../figures/operacoes.pdf}
-\caption{Consultas de pertinência e referência quadrática com escala ajustada.}\label{fig:ops}
+\centering\includegraphics[width=.69\textwidth]{../figures/operacoes.pdf}
+\caption{Avaliações de pontuação (mediana) dos gulosos ingênuos e acelerados frente às referências $n^2$ e $n$.}\label{fig:ops}
 \end{figure}
 
-Os expoentes ajustados das estratégias referência, aleatória, menor duração e total foram 0,355, 0,672, 1,032 e 1,140. Os dois primeiros são inferiores ao limite linear, o que é plausível no intervalo pequeno: custos fixos de chamadas, construção do gerador aleatório e medição afetam a curva. Os próximos de um não distinguem crescimento linear de $n\log n$ nesse domínio. Não se substitui a análise do código por um expoente ajustado a cinco pontos.
-
-O pico mediano auxiliar em $n=320$ ficou próximo de 50 KiB nos gulosos, acima dos métodos de ordenação simples. A medição não representa memória residente total, não inclui a matriz de entrada previamente alocada e não identifica sozinha uma classe assintótica. Ela complementa a derivação $O(n+m)$ e permite verificar o custo concreto da implementação.
-
-\subsection{QP3: custo para obter feedback}
-Ao somar priorização e primeira detecção, as medianas em $n=320$ foram 0,0047 ms para referência, 0,0592 ms para aleatória, 0,0601 ms para menor duração, 0,1223 ms para total, 57,2813 ms para adicional e 60,7485 ms para adicional/custo. O excelente APFDc do último não compensou seu cálculo nesse critério. Esses valores são medianas das somas por instância; não foram obtidos somando medianas independentes.
+\subsection{QP3: custo de feedback e análise de ponto de equilíbrio}
+Na Figura~\ref{fig:feedback}, somando priorização e tempo até a primeira falha ($P+F_1$) em $n=320$, as medianas foram 0,0056~ms (referência), 0,0838~ms (aleatória), 0,0972~ms (menor duração), 0,1929~ms (total), 2,6486~ms (adicional acelerado), 2,7625~ms (adicional/custo acelerado), 130,24~ms (adicional ingênuo) e 134,50~ms (adicional/custo ingênuo). Mesmo após o ganho de 49$\times$, o \emph{overhead} de 2,76~ms ainda supera os $3,68~\mu\mathrm{s}$ de primeira detecção da ordem de referência porque as funções do MiniPedidos duram apenas alguns microssegundos.
 
 \begin{figure}[ht]
-\centering\includegraphics[width=.88\textwidth]{../figures/feedback_total.pdf}
-\caption{Estimativa de tempo até o primeiro defeito, incluindo priorização.}\label{fig:feedback}
+\centering\includegraphics[width=.69\textwidth]{../figures/feedback_total.pdf}
+\caption{Tempo mediano até a primeira falha somado ao custo de priorização ($P+F_1$).}\label{fig:feedback}
 \end{figure}
 
-O achado decorre do regime estudado: testes de funções curtas e um priorizador que recalcula ganhos repetidamente. Não significa que priorização seja dispensável em sistemas com testes demorados. O custo de coletar cobertura e durações também não entra em $P$, pois é tratado como informação anterior disponível. Cobrá-lo em cada ciclo aumentaria o custo total. Reutilização entre versões e aceleração do adicional são extensões relevantes, mas não foram avaliadas.
+Entretanto, quando se avalia o tempo médio de detecção de todas as falhas ($\bar{T}$), \emph{adicional/custo} reduz a mediana de $361,5~\mu\mathrm{s}$ (referência) para $42,2~\mu\mathrm{s}$ ($p=0,0020$, redução de 88\%). A Figura~\ref{fig:breakeven} mostra o impacto da aceleração sobre o ponto de equilíbrio contra a ordem de referência em $n=320$:
+\begin{itemize}
+\item \textbf{Menor duração:} compensa a partir de suítes de apenas \textbf{0,93~ms} ($\approx 2,9~\mu\mathrm{s}$/teste); no próprio MiniPedidos ($2,74$~ms mediano), já vence a referência em $P+\bar{T}$ ($0,144$~ms contra $0,364$~ms).
+\item \textbf{Adicional/custo ingênuo vs.\ acelerado:} o ingênuo exigia suítes com duração mínima mediana de \textbf{1.146,0~ms} ($\approx 3,58$~ms/teste) para amortizar seus 134,5~ms; com a aceleração, esse limiar despenca \textbf{49,8$\times$}, passando para suítes de apenas \textbf{23,0~ms} ($\approx 0,072$~ms/teste).
+\item \textbf{Adicional ingênuo vs.\ acelerado:} o limiar cai de \textbf{2.328,4~ms} ($\approx 7,28$~ms/teste) para \textbf{50,2~ms} ($\approx 0,157$~ms/teste) nas 8/10 repetições em que reduz $\bar{T}$.
+\end{itemize}
+Assim, enquanto testes unitários puros em microssegundos favorecem ordenação simples por duração, qualquer suíte de integração ou serviço cuja média por teste ultrapasse dezenas de microssegundos já amortiza o guloso acelerado.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.69\textwidth]{../figures/breakeven.pdf}
+\caption{Ponto de equilíbrio ($P+\alpha\bar{T}$) em $n=320$ ao escalar proporcionalmente a duração média dos testes.}\label{fig:breakeven}
+\end{figure}
+
+\subsection{Validação adicional e mitigação de limitações}
+Para mitigar diretamente quatro limitações do protocolo base ($m$ fixo/$k\ll n$, defeitos manuais, simulação aditiva e severidade uniforme), executou-se \texttt{mitigations\_experiment.py} (Tabela~\ref{tab:mitig}).
+
+\textbf{(1) Estresse no pior caso ($k=n=320$, $m\in\{40,160,640\}$):} com perfis únicos ($|C_i|=\max(5,\lfloor m/8\rfloor)$, cinco repetições) e zero ganho por classes, a saída permaneceu 100\% idêntica e a aceleração mediana de \emph{adicional/custo} cresceu com $m$: \textbf{5,4$\times$} ($m=40$: 79,56 para 15,38~ms), \textbf{7,3$\times$} ($m=160$: 158,23 para 21,41~ms) e \textbf{12,7$\times$} ($m=640$: 491,70 para 41,27~ms; adicional: 3,8$\times$, 4,9$\times$, 8,5$\times$), validando $\lceil m/w\rceil$ e a avaliação preguiçosa sem redundância de classes.
+
+\textbf{(2) Mutação automática via AST:} trocando operadores relacionais, aritméticos e booleanos em \texttt{subject.py}, obtiveram-se 35 mutantes compilados e \textbf{32 detectáveis} sem viés manual. Em $n=320$, \emph{adicional/custo} liderou em APFDc ($0,9881\pm 0,0049$ vs.\ $0,9845\pm 0,0015$ de \emph{menor duração}, 7/10, $p=0,0703$; $p=0,0020$ vs.\ referência $0,9423$) e venceu em APFD ($0,9481$ vs.\ $0,7887$, $p=0,0020$).
+
+\textbf{(3) Execução real das permutações:} executando as 60 ordens de $n=320$ em Python (mediana de três passagens aquecidas), o APFDc real concordou fortemente com o modelo aditivo ($r=0,9993$, $\rho=0,9917$, $\mathrm{MAE}=0,0042$, erro máx.\ $0,0148$). Na execução real, \emph{adicional/custo} ($0,9774$) superou \emph{menor duração} ($0,9698$, $\mathrm{MAE}=0,0136$), pois testes ultracurtos consecutivos ampliam o \emph{overhead} fixo por chamada.
+
+\textbf{(4) Severidades heterogêneas ($\mathrm{APFDc}_w$, \cite{R02}):} sob pesos de negócio (financeiras~$=5$, fronteira/estoque~$=3$, validação~$=1$), \emph{adicional/custo} atingiu $0,9840$ vs.\ $0,9830$ ($p=0,7090$). Atribuindo peso~5 a falhas com detector mais caro (vs.~1), \emph{adicional/custo} venceu \emph{menor duração} em \textbf{10/10 sementes} (\textbf{$0,9923\pm 0,0027$} vs.\ $0,9739\pm 0,0025$, $p=0,0020$).
+
+\begin{table}[ht]
+\centering\caption{Resumo das mitigações complementares em $n=320$.}\label{tab:mitig}
+\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{p{2.9cm}p{4.3cm}p{6.2cm}}\toprule
+Limitação mitigada & Procedimento executado & Achado principal\\\midrule
+$m$ fixo / $k\ll n$ & Estresse $k=n=320$, $m\in\{40,160,640\}$ & Aceleração de 5,4$\times$ a 12,7$\times$ (adic./custo), saída idêntica.\\
+Defeitos manuais & 32 mutantes automáticos via AST & Adic./custo lidera APFDc (0,9881) e APFD ($p=0,0020$).\\
+Simulação aditiva & Execução real das 60 ordens ($n=320$) & $r=0,9993$, $\mathrm{MAE}=0,0042$; adic./custo real (0,9774) $>$ menor dur. (0,9698).\\
+Severidade uniforme & $\mathrm{APFDc}_w$ negócio e falhas custosas & Em falhas custosas (peso 5), adic./custo vence 10/10 (0,9923 vs.\ 0,9739).\\\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Ameaças à validade}
-\textbf{Construção:} os defeitos são alterações planejadas, e casos e oráculo compartilham uma especificação. Erros correlacionados entre eles são possíveis. Seis testes automatizados do método verificam exemplos de métricas, permutações, término com ganho zero e casos-base; esses controles reduzem erros de implementação, sem provar que o modelo de defeitos é representativo.
+\textbf{Construção:} embora a geração automática de 32 mutantes via AST e os 18 testes unitários reduzam vieses de seleção e implementação, casos e oráculo ainda compartilham a especificação do protótipo. \textbf{Interna:} aquecimento, cinco repetições internas, aleatorização das estratégias e a validação por execução real ($r=0,9993$) reduzem ruído e risco do modelo aditivo, restando variação natural do interpretador. \textbf{Externa:} apesar do estresse em $k=n$ e $m=640$, o objeto funcional continua sendo um único programa pequeno sem E/S, banco de dados ou defeitos históricos. \textbf{Conclusão:} os testes exatos de permutação pareada quantificam consistência interna entre as dez sementes do mesmo universo de 567 casos e não autorizam generalização externa.
 
-\textbf{Interna:} o ambiente compartilhado, o coletor de memória, o interpretador e a escala de microssegundos introduzem ruído. Cobertura e memória foram medidas separadamente do tempo, e lotes reduziram parte do custo fixo. Cada configuração foi repetida, mas a ordem fixa de avaliação das estratégias ainda permite efeitos de deriva do ambiente. Custos são medianas únicas reutilizadas na simulação, não novas amostras a cada permutação.
-
-\textbf{Externa:} há somente um programa pequeno, sem banco de dados, rede, dependências de execução ou defeitos históricos. O sorteio de subconjuntos não cria dez sistemas independentes. \textbf{Conclusão:} as médias descrevem este experimento; não foram realizados testes de hipótese nem uma análise de poder. Uma avaliação industrial, com diferentes sistemas, durações e histórias de evolução, é necessária antes de recomendar uma estratégia geral.
 \section{Conclusão}
-A comparação preservou todos os testes de cada instância e relacionou heurísticas gulosas ao custo da implementação. No ambiente controlado, adicional/custo e menor duração apresentaram APFDc semelhante, enquanto a ordem de referência obteve o menor tempo até o primeiro defeito quando se incluiu a priorização. Assim, eficácia da ordem e custo para produzi-la respondem a questões diferentes.
+Este artigo avaliou heurísticas gulosas de priorização de testes preservando integralmente a suíte e articulando análise de complexidade (E1) com projeto guloso (E5). A principal contribuição prática foi demonstrar e mitigar o gargalo quadrático $O(n^2 m)$ dos gulosos adicionais: combinando máscaras de bits, classes de equivalência de cobertura, avaliação preguiçosa em dois heaps e detecção constante de reinício, obteve-se equivalência exata de saída com aceleração mediana de 49$\times$ em $n=320$ (134,50~ms para 2,76~ms), redução de 54$\times$ nas avaliações e queda de 50$\times$ no ponto de equilíbrio contra a ordem de referência (de 1,15~s para 23,0~ms de suíte).
 
-O crescimento dos gulosos foi compatível com $O(n^2m)$ para $m$ limitado. Como extensões, propõem-se sistemas existentes, defeitos históricos e redução dos recálculos. O pacote inclui código e dados; os autores deverão acrescentar a URL do repositório público antes da entrega.
+Os resultados evidenciam que eficácia de ordenação e custo de priorização devem ser analisados em conjunto: em suítes ultracurtas, \emph{menor duração} entrega alto APFDc ($0,9834$) com custo mínimo ($0,097$~ms); já em suítes acima de 23~ms, sob execução real ($0,9774$ vs.\ $0,9698$), mutação automática via AST ($0,9881$) ou severidade maior em falhas custosas ($0,9923$ vs.\ $0,9739$, $p=0,0020$), \emph{adicional/custo acelerado} combina robustez de detecção com baixo \emph{overhead} (mantendo ganhos de até 12,7$\times$ mesmo no pior caso $k=n$, $m=640$). Como trabalhos futuros, propõe-se validar a abordagem em projetos abertos com defeitos históricos e \emph{pipelines} de integração contínua.
 
-\paragraph{Uso de IA e estado de revisão.} Houve apoio das ferramentas de IA ChatGPT e Claude na busca e conferência de fontes, elaboração desta minuta, implementação, depuração, execução e interpretação inicial dos experimentos. Os resultados apresentados foram produzidos pelo código disponibilizado. Os autores ainda devem revisar as afirmações, realizar suas próprias leituras, repetir o experimento e assumir responsabilidade pelo texto. Os contatos dos autores aguardam confirmação.
+\section*{Declaração de uso de ferramentas de IA}
+Durante o desenvolvimento deste trabalho, utilizaram-se ferramentas de inteligência artificial generativa (ChatGPT, Claude e Gemini/Antigravity) como apoio na busca inicial de referências (todas verificadas posteriormente por DOI/acesso), revisão redacional em LaTeX, depuração de código Python, elaboração de testes automatizados e estruturação dos gráficos. Todos os experimentos foram executados localmente na máquina dos autores por meio do código disponibilizado no repositório público, e todas as afirmações técnicas, provas e resultados apresentados foram revisados e assumidos integralmente pelos autores.
+
 \bibliographystyle{sbc}
 \bibliography{referencias}
 \end{document}

@@ -37,6 +37,8 @@ NAMES = {
     "total": "Cobertura total",
     "additional": "Cobertura adicional",
     "cost_aware": "Adicional / custo",
+    "additional_fast": "Adicional (acel.)",
+    "cost_aware_fast": "Adic./custo (acel.)",
 }
 
 
@@ -78,11 +80,19 @@ def main():
 
     # Cada chamada abaixo executa o algoritmo real em src/prioritizers.py.
     orders = {}
+    counts_by_strategy = {}
     print("\nORDENS PRODUZIDAS")
     for strategy in STRATEGIES:
-        order, _ = prioritize(RECORDS, strategy, seed=42)
+        order, counts = prioritize(RECORDS, strategy, seed=42)
         orders[strategy] = order
-        print(f"  {NAMES[strategy]:20} {' -> '.join(order)}")
+        counts_by_strategy[strategy] = counts
+        extra = ""
+        if counts["score_evaluations"]:
+            extra = f"  [avaliações={counts['score_evaluations']}]"
+        print(f"  {NAMES[strategy]:20} {' -> '.join(order)}{extra}")
+
+    assert orders["additional"] == orders["additional_fast"], "Divergência entre adicional ingênuo e acelerado."
+    assert orders["cost_aware"] == orders["cost_aware_fast"], "Divergência entre adicional/custo ingênuo e acelerado."
 
     # A demonstração detalhada chama o MESMO algoritmo com um callback de rastreamento.
     if args.passo_a_passo:

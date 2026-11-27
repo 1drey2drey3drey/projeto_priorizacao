@@ -1,0 +1,182 @@
+{
+  "n_max": 320,
+  "paired_permutation_tests": [
+    {
+      "a": "cost_aware",
+      "b": "fastest",
+      "metric": "apfdc",
+      "n_pairs": 10,
+      "mean_diff": -0.002003534578184396,
+      "median_diff": 0.0009314217698443428,
+      "p_value_exact": 0.576171875,
+      "wins_a": 6,
+      "wins_b": 4,
+      "ties": 0
+    },
+    {
+      "a": "cost_aware",
+      "b": "fastest",
+      "metric": "apfd",
+      "n_pairs": 10,
+      "mean_diff": 0.16639756944444445,
+      "median_diff": 0.16892361111111115,
+      "p_value_exact": 0.001953125,
+      "wins_a": 10,
+      "wins_b": 0,
+      "ties": 0
+    },
+    {
+      "a": "cost_aware",
+      "b": "additional",
+      "metric": "apfdc",
+      "n_pairs": 10,
+      "mean_diff": 0.06557873576458162,
+      "median_diff": 0.06786906053478087,
+      "p_value_exact": 0.001953125,
+      "wins_a": 10,
+      "wins_b": 0,
+      "ties": 0
+    },
+    {
+      "a": "cost_aware",
+      "b": "original",
+      "metric": "apfdc",
+      "n_pairs": 10,
+      "mean_diff": 0.10540267769781317,
+      "median_diff": 0.11499973070105207,
+      "p_value_exact": 0.001953125,
+      "wins_a": 10,
+      "wins_b": 0,
+      "ties": 0
+    },
+    {
+      "a": "cost_aware",
+      "b": "original",
+      "metric": "mean_fault_ns",
+      "n_pairs": 10,
+      "mean_diff": -296243.19979575166,
+      "median_diff": -307561.8529411765,
+      "p_value_exact": 0.001953125,
+      "wins_a": 0,
+      "wins_b": 10,
+      "ties": 0
+    },
+    {
+      "a": "additional",
+      "b": "additional_fast",
+      "metric": "prioritization_ns",
+      "n_pairs": 10,
+      "mean_diff": 127489340.0,
+      "median_diff": 127420850.0,
+      "p_value_exact": 0.001953125,
+      "wins_a": 10,
+      "wins_b": 0,
+      "ties": 0
+    },
+    {
+      "a": "cost_aware",
+      "b": "cost_aware_fast",
+      "metric": "prioritization_ns",
+      "n_pairs": 10,
+      "mean_diff": 130774100.0,
+      "median_diff": 131727800.0,
+      "p_value_exact": 0.001953125,
+      "wins_a": 10,
+      "wins_b": 0,
+      "ties": 0
+    },
+    {
+      "a": "cost_aware_fast",
+      "b": "fastest",
+      "metric": "first_fault_with_overhead_ns",
+      "n_pairs": 10,
+      "mean_diff": 2653854.8,
+      "median_diff": 2660905.0,
+      "p_value_exact": 0.001953125,
+      "wins_a": 10,
+      "wins_b": 0,
+      "ties": 0
+    },
+    {
+      "a": "cost_aware_fast",
+      "b": "original",
+      "metric": "mean_fault_with_overhead_ns",
+      "n_pairs": 10,
+      "mean_diff": 2454756.800204248,
+      "median_diff": 2442176.0,
+      "p_value_exact": 0.001953125,
+      "wins_a": 10,
+      "wins_b": 0,
+      "ties": 0
+    }
+  ],
+  "breakeven_vs_original": [
+    {
+      "strategy": "fastest",
+      "baseline": "original",
+      "n": 320,
+      "valid_mean_fault_reps": 10,
+      "median_scale_mean_fault": 0.33900754114635745,
+      "median_avg_test_ms_mean_fault": 0.0028968257486078008,
+      "median_suite_ms_mean_fault": 0.9269842395544963,
+      "valid_first_fault_reps": 10,
+      "median_scale_first_fault": 36.642794187278
+    },
+    {
+      "strategy": "additional",
+      "baseline": "original",
+      "n": 320,
+      "valid_mean_fault_reps": 8,
+      "median_scale_mean_fault": 823.1111497834258,
+      "median_avg_test_ms_mean_fault": 7.2763350771144015,
+      "median_suite_ms_mean_fault": 2328.4272246766086,
+      "valid_first_fault_reps": 2,
+      "median_scale_first_fault": 45416.33380884451
+    },
+    {
+      "strategy": "additional_fast",
+      "baseline": "original",
+      "n": 320,
+      "valid_mean_fault_reps": 8,
+      "median_scale_mean_fault": 17.76921690063011,
+      "median_avg_test_ms_mean_fault": 0.15700479855044716,
+      "median_suite_ms_mean_fault": 50.2415355361431,
+      "valid_first_fault_reps": 2,
+      "median_scale_first_fault": 910.1997146932953
+    },
+    {
+      "strategy": "cost_aware",
+      "baseline": "original",
+      "n": 320,
+      "valid_mean_fault_reps": 10,
+      "median_scale_mean_fault": 439.19457286728186,
+      "median_avg_test_ms_mean_fault": 3.581309460929153,
+      "median_suite_ms_mean_fault": 1146.0190274973288,
+      "valid_first_fault_reps": 6,
+      "median_scale_first_fault": 34627.72657450077
+    },
+    {
+      "strategy": "cost_aware_fast",
+      "baseline": "original",
+      "n": 320,
+      "valid_mean_fault_reps": 10,
+      "median_scale_mean_fault": 8.884022118218384,
+      "median_avg_test_ms_mean_fault": 0.07188579004857618,
+      "median_suite_ms_mean_fault": 23.003452815544378,
+      "valid_first_fault_reps": 6,
+      "median_scale_first_fault": 719.6620583717358
+    }
+  ],
+  "speedups": {
+    "additional_fast": {
+      "time_speedup_median": 48.87574247738894,
+      "eval_reduction_median": 54.452526224190876,
+      "ops_reduction_median": 163.30961548521515
+    },
+    "cost_aware_fast": {
+      "time_speedup_median": 49.15986342666599,
+      "eval_reduction_median": 54.3049910335552,
+      "ops_reduction_median": 172.60415851336333
+    }
+  }
+}

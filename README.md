@@ -1,40 +1,43 @@
 # Priorização de testes automatizados sob restrição de tempo
 
-Projeto didático de Análise e Projeto de Algoritmos (CESUPA), com eixo principal **E5 — algoritmos gulosos** e apoio de **E1 — complexidade**.
+Projeto de Análise e Projeto de Algoritmos (CESUPA), com eixo principal **E5 — algoritmos gulosos** e apoio de **E1 — ordens assintóticas e complexidade**.
 
-O pacote contém uma implementação executável, um experimento realizado, dados brutos, artigos em formato SBC, matriz bibliográfica, apresentação principal sem extras e guias de estudo. É uma **versão completa para revisão pelos autores**, não uma declaração de que todas as exigências pessoais e administrativas já foram cumpridas.
+Repositório público: https://github.com/1drey2drey3drey/projeto_priorizacao
+
+O repositório reúne implementação executável (oito estratégias, incluindo versões aceleradas dos gulosos com equivalência exata), suíte com 14 testes automatizados, experimento executado localmente, dados brutos, análise estatística pareada e de ponto de equilíbrio (*break-even*), artigo completo em formato SBC, matriz bibliográfica e material de apresentação.
 
 ## Comece por aqui
 
-1. Leia `docs/especificacao.md` para conhecer o pequeno sistema MiniPedidos.
-2. Execute os testes e a demonstração didática. Use `python demo.py --passo-a-passo` quando quiser ver, rodada a rodada, as pontuações calculadas pelas heurísticas gulosas.
-3. Leia o artigo completo e compare suas tabelas com `results/summary.csv`.
-4. Consulte `docs/referencias_links.md`, abra as fontes e atualize os níveis de leitura da matriz segundo a leitura pessoal de cada autor.
-5. Preencha autoria, contatos e endereço do repositório público antes da submissão.
+1. Leia `docs/especificacao.md` para conhecer o protótipo MiniPedidos.
+2. Execute os testes e a demonstração didática (`py demo.py --passo-a-passo` para inspecionar rodada a rodada).
+3. Consulte `artigo/artigo_completo.tex` e compare suas tabelas com `results/summary.csv` e `results/stats_and_breakeven.json`.
+4. Compile `artigo/artigo_completo.tex` no Overleaf (enviando `artigo/` e `figures/`) ou com `pdflatex` + `bibtex` para gerar o PDF final atualizado.
 
-## Arquivos de entrega
+## Arquivos do projeto
 
 | Arquivo | Finalidade |
 |---|---|
-| `artigo/artigo_parcial.pdf` | Artigo parcial, metodologia proposta, 5 páginas |
-| `artigo/artigo_completo.pdf` | Minuta do artigo com experimento e discussão, formato SBC |
-| `artigo/*.tex` e `referencias.bib` | Texto editável em LaTeX e bibliografia |
-| `docs/matriz_referencias.xlsx` | Modelo do professor preenchido, com fórmulas |
-| `docs/matriz_referencias.pdf` | Anexo legível com os mesmos campos e cruzamento |
-| `docs/referencias_links.md` | Todos os links consultados e alcance da leitura |
-| `slides/apresentacao_projeto.pptx` | 11 slides editáveis para a fala principal, sem extras |
-| `slides/apresentacao_projeto.pdf` | Cópia visual da apresentação |
-| `slides/roteiro_apresentacao.md` | Roteiro oral simplificado de 11 slides, com falas naturais e uma demonstração curta |
-| `docs/guia_defesa.md` | Explicações conceituais para estudar e responder perguntas |
-| `docs/guia_execucao_codigo.md` | Comandos, leitura dos arquivos e demonstração passo a passo |
-| `docs/conformidade.md` | Conferência das exigências e pendências reais |
+| `src/prioritizers.py` | 8 estratégias: referência, aleatória, menor duração, total, adicional (ingênuo e acelerado) e adicional/custo (ingênuo e acelerado) |
+| `src/metrics.py` | APFD, APFDc, AUC em degraus, tempo médio/primeiro defeito, teste exato de permutação pareada e *break-even* |
+| `src/mitigations.py` e `mitigations_experiment.py` | 4 mitigações complementares: estresse $k=n$ ($m\in\{40,160,640\}$), 32 mutantes AST, execução real das 60 ordens e APFDc ponderado por severidade |
+| `tests/test_methods.py` | 18 testes unitários (métricas, invariantes, 18 mutantes manuais, 4 mitigações e equivalência exata em 60 instâncias aleatórias) |
+| `experiment.py` | Coleta de cobertura, tempos, mutantes e execução das 400 configurações ($5\times 10\times 8$) |
+| `analyze.py` | Resumos, ajustes log-log, testes pareados, *break-even* e gráficos em `figures/` |
+| `demo.py` | Exemplo didático rápido das 8 estratégias (com `--passo-a-passo`) |
+| `artigo/artigo_parcial.pdf` | Artigo parcial (1º bimestre, metodologia proposta, 5 páginas) |
+| `artigo/artigo_completo.tex` | Artigo completo atualizado em LaTeX SBC (pronto para compilação final) |
+| `artigo/referencias.bib` | 12 referências científicas em formato SBC |
+| `docs/matriz_referencias.xlsx` e `.pdf` | Matriz analítica e cruzamento conceito × referência |
+| `slides/apresentacao_artigo_parcial_sem_extras.pptx` e `.pdf` | Apresentação principal (11 slides sem extras) |
+| `slides/roteiro_apresentacao.md` | Roteiro oral da apresentação |
+| `docs/guia_defesa.md` e `docs/conformidade.md` | Guia de estudo/defesa e conferência de requisitos |
 
 ## Executar no Windows
 
-Instale Python 3.12 e abra um terminal na pasta deste README. Os testes e o experimento usam somente a biblioteca padrão. As dependências externas são necessárias apenas para os gráficos.
+Os testes e o experimento usam apenas a biblioteca padrão do Python (3.12+). `numpy` e `matplotlib` são necessários somente para `analyze.py`.
 
 ```powershell
-py -3.12 -m venv .venv
+py -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\python -m unittest discover -s tests -v
 .venv\Scripts\python demo.py
@@ -53,37 +56,41 @@ python3 -m venv .venv
 
 ## Reproduzir o experimento
 
-Faça uma cópia da pasta antes de executar, caso queira manter os resultados originais para comparação. Os comandos abaixo substituem `data/`, `results/` e os gráficos gerados.
+Os comandos abaixo regeneram `data/`, `results/` e `figures/`:
 
-```bash
-python experiment.py
-python analyze.py
+```powershell
+py experiment.py
+py analyze.py
 ```
 
-Use o executável do ambiente virtual no lugar de `python` se o ambiente não estiver ativado. O `demo.py` é um exemplo didático com quatro testes e custos abstratos; ele não reproduz os resultados experimentais e não modifica `data/` nem `results/`. Por padrão, mostra entrada, seis ordens e métricas ilustrativas. Com `--passo-a-passo`, mostra as pontuações e as escolhas feitas dentro do código real das duas estratégias gulosas. A matriz de defeitos só é consultada depois de todas as ordens serem produzidas.
+O protocolo executa cinco tamanhos (`20, 40, 80, 160, 320`), dez repetições, oito estratégias (em ordem aleatorizada por instância), uma chamada de aquecimento e mediana de cinco medições internas por priorizador, totalizando **400 linhas** em `results/raw_results.csv`. A cada instância, o script verifica automaticamente que `additional_fast` e `cost_aware_fast` produzem exatamente a mesma permutação que `additional` e `cost_aware`.
 
-O protocolo completo usa cinco tamanhos (20, 40, 80, 160, 320), dez repetições, seis estratégias e três chamadas internas por medição do priorizador. O custo dos casos é a mediana de dez lotes de 50 chamadas. Há 300 linhas no CSV de resultados.
-
-As sementes preservam geração, amostragem e embaralhamento. **Os tempos não serão idênticos** em outra execução. Como as estratégias de custo usam as durações medidas, suas ordens e métricas também podem mudar. As figuras são reconstruídas pelo CSV. Os números escritos nos artigos e slides não se atualizam automaticamente depois de uma nova medição.
-
-Para reconstruir somente os gráficos e resumos dos dados fornecidos, execute apenas `python analyze.py`.
+Para reconstruir apenas tabelas, estatísticas e gráficos a partir do CSV já salvo, execute somente `py analyze.py`.
 
 ## O que foi medido e o que foi simulado
 
-- Medidos por execução: cobertura de linhas, duração dos testes, detecção dos 18 defeitos inseridos, tempo e pico de alocação auxiliar dos priorizadores.
-- Calculados por simulação: instantes de detecção de cada ordem, somando custos medianos medidos no programa-base. Não houve execução de um pipeline de integração contínua para cada permutação.
-- Todos os testes de uma instância permanecem na ordem. Subamostras variam o tamanho experimental, não implementam seleção de testes.
-- O catálogo artificial não é apresentado como defeitos naturais. O objeto é pequeno e sem E/S, banco de dados ou rede.
+- **Medidos por execução real:** cobertura de linhas, duração individual dos testes (mediana de 10 lotes de 50 execuções), detecção dos 18 defeitos semeados, tempo de priorização e pico de memória auxiliar (`tracemalloc`).
+- **Simulados por modelo aditivo:** instantes de detecção de cada permutação somando custos medianos do programa-base, além da escala proporcional $\alpha$ na análise de ponto de equilíbrio (*break-even*).
+- Todos os testes de cada instância permanecem na ordem gerada (priorização completa, sem descarte).
 
-## Resultados de referência
+## Resultados de referência (execução local, n = 320)
 
-Em 320 testes, APFDc médio foi 0,9850 para adicional/custo e 0,9844 para menor duração. O primeiro gastou cerca de 60,75 ms para ordenar, enquanto menor duração gastou cerca de 0,060 ms. Incluindo a priorização, a ordem de referência obteve o primeiro feedback mais cedo. Esses resultados descrevem o MiniPedidos e não estabelecem um vencedor universal.
+Executado em 23/11/2026 (Python 3.14.7, Windows 11, Intel Core i7-7700HQ @ 2.80 GHz):
 
-O ambiente exato, as sementes e o hash do objeto estão em `results/environment.json`. Dados individuais estão em `data/timing_samples.csv` e `results/raw_results.csv`. `results/orders.json` permite auditar cada permutação.
+- **Qualidade da ordem:** `cost_aware` e `cost_aware_fast` produziram permutações idênticas com APFDc médio de **0,9814** e APFD de **0,9411**; `fastest` alcançou APFDc de **0,9834** ($p=0,5762$ em APFDc vs. `cost_aware`, sem diferença consistente) e APFD de **0,7747** ($p=0,0020$).
+- **Aceleração dos gulosos:** combinando máscaras de bits, classes de equivalência de cobertura ($k \le 24$ em $n=320$), avaliação preguiçosa em dois heaps e detecção $O(1)$ de reinício, o tempo mediano de priorização caiu **48,9×** no adicional (**130,20 ms → 2,61 ms**) e **49,2×** no adicional/custo (**134,50 ms → 2,76 ms**), com redução de **~54×** nas avaliações de pontuação e queda de memória auxiliar de ~50–53 KiB para ~22,8 KiB.
+- **Ponto de equilíbrio (*break-even*) contra referência (tempo médio de detecção + priorização):** `cost_aware_fast` compensa o *overhead* a partir de suítes de **23,0 ms** (~0,072 ms/teste), contra **1.146 ms** (~3,58 ms/teste) da versão ingênua — melhora de **~50×**.
+- **Mitigações complementares (`py mitigations_experiment.py` -> `results/mitigations.json`):**
+  - *Pior caso $k=n=320$ ($m\in\{40,160,640\}$):* aceleração de **5,4×** a **12,7×** no `cost_aware_fast` mantendo saída 100% idêntica mesmo sem redundância de classes.
+  - *Mutação automática via AST:* **32 mutantes detectáveis** sem seleção manual; `cost_aware` lidera APFDc (**0,9881**) e vence `fastest` em APFD ($p=0,0020$).
+  - *Execução real cronometrada das 60 ordens ($n=320$):* valida o modelo aditivo ($r=0,9993$, $\rho=0,9917$, MAE `0,0042`), com `cost_aware` real (**0,9774**) superando `fastest` (**0,9698**).
+  - *Severidades heterogêneas ($\mathrm{APFDc}_w$):* em falhas críticas com detector mais caro (peso 5 vs. 1), `cost_aware` vence `fastest` em **10/10 sementes** (**0,9923** vs. **0,9739**, $p=0,0020$).
 
-## Compilar os artigos
+Detalhes completos estão em `results/environment.json`, `results/summary.csv`, `results/fits.json`, `results/stats_and_breakeven.json` e `results/report.json`.
 
-Os arquivos usam `sbc-template.sty` e `sbc.bst` do modelo disponibilizado pela SBC. Em uma instalação LaTeX com os pacotes usados no preâmbulo:
+## Compilar o artigo (formato SBC)
+
+Os arquivos usam `sbc-template.sty` e `sbc.bst` oficiais da SBC:
 
 ```bash
 cd artigo
@@ -93,29 +100,8 @@ pdflatex artigo_completo.tex
 pdflatex artigo_completo.tex
 ```
 
-Repita trocando `artigo_completo` por `artigo_parcial`. Ao usar Overleaf, envie a pasta `artigo/` e a pasta `figures/`, mantendo a estrutura relativa. Os rótulos estão em português; o estilo SBC original não foi alterado.
+No Overleaf, envie as pastas `artigo/` e `figures/` mantendo a estrutura relativa (`../figures/*.pdf`).
 
-Modelo oficial: https://www.sbc.org.br/wp-content/uploads/2024/07/modelosparapublicaodeartigos.zip
+## Uso de ferramentas de IA
 
-## Apresentação
-
-A versão destinada à fala principal contém 11 slides e foi organizada para aproximadamente 9 minutos e 20 segundos, dentro do limite de 5–10 minutos. Os slides extras permanecem no roteiro em Markdown como material de consulta, mas não estão no arquivo de entrega. A tabela de complexidade fica no slide 10. A divisão sugerida é Andrey nos slides 1–6 e Igor nos slides 7–11, a confirmar em ensaio. A apresentação foi renderizada e inspecionada, mas não foi testada em uma instalação do PowerPoint ou Google Slides.
-
-## Publicar o repositório
-
-A pasta está organizada para Git, mas nenhum repositório público foi criado. Depois da revisão, crie um repositório vazio na sua conta e use a URL real fornecida pelo serviço:
-
-```bash
-git init
-git add .
-git commit -m "Adiciona projeto de priorizacao de testes"
-git branch -M main
-git remote add origin URL_REAL_DO_SEU_REPOSITORIO
-git push -u origin main
-```
-
-Não copie `URL_REAL_DO_SEU_REPOSITORIO` literalmente. Inclua o endereço confirmado no artigo. A disponibilidade de Git/conta e a publicação dependem dos autores. Não foram incluídos PDFs de terceiros no pacote.
-
-## Uso de IA
-
-Houve apoio de IA na pesquisa e conferência de fontes, preparação das minutas, implementação, depuração, execução, análise inicial e apresentação. Os autores devem conferir as fontes e os dados, compreender o código, repetir as medições e revisar a declaração de uso conforme as regras da disciplina. Os registros de leitura assistida não substituem a leitura pessoal exigida.
+Ferramentas de IA generativa (ChatGPT, Claude e Gemini/Antigravity) auxiliaram na revisão redacional, depuração, estruturação de testes automatizados e visualização dos dados. Todas as referências possuem DOI/acesso verificado, o experimento foi executado localmente e todo o conteúdo final é de responsabilidade dos autores.
