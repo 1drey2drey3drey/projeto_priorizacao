@@ -4,7 +4,7 @@ Projeto de Análise e Projeto de Algoritmos (CESUPA), com eixo principal **E5 �
 
 Repositório público: https://github.com/1drey2drey3drey/projeto_priorizacao
 
-O repositório reúne implementação executável (oito estratégias, incluindo versões aceleradas dos gulosos com equivalência exata), suíte com 14 testes automatizados, experimento executado localmente, dados brutos, análise estatística pareada e de ponto de equilíbrio (*break-even*), artigo completo em formato SBC, matriz bibliográfica e material de apresentação.
+O repositório reúne implementação executável (oito estratégias, incluindo versões aceleradas dos gulosos com equivalência exata), suíte com 18 testes automatizados, experimento executado localmente, dados brutos, análise estatística pareada e de ponto de equilíbrio (*break-even*), 4 mitigações complementares, artigo completo em formato SBC, matriz bibliográfica e apresentação final de 15 minutos com roteiro oral.
 
 ## Comece por aqui
 
@@ -25,11 +25,13 @@ O repositório reúne implementação executável (oito estratégias, incluindo 
 | `analyze.py` | Resumos, ajustes log-log, testes pareados, *break-even* e gráficos em `figures/` |
 | `demo.py` | Exemplo didático rápido das 8 estratégias (com `--passo-a-passo`) |
 | `artigo/artigo_parcial.pdf` | Artigo parcial (1º bimestre, metodologia proposta, 5 páginas) |
-| `artigo/artigo_completo.tex` | Artigo completo atualizado em LaTeX SBC (pronto para compilação final) |
+| `artigo/artigo_completo.tex` e `.pdf` | Artigo completo atualizado em LaTeX SBC e PDF compilado (12 páginas) |
 | `artigo/referencias.bib` | 12 referências científicas em formato SBC |
 | `docs/matriz_referencias.xlsx` e `.pdf` | Matriz analítica e cruzamento conceito × referência |
-| `slides/apresentacao_artigo_parcial_sem_extras.pptx` e `.pdf` | Apresentação principal (11 slides sem extras) |
-| `slides/roteiro_apresentacao.md` | Roteiro oral da apresentação |
+| `slides/apresentacao_seminario_final.pptx` | Apresentação final do seminário (15 slides, 16:9, padrão Assertion-Evidence + notas do orador) |
+| `slides/roteiro_seminario_final.md` | Roteiro oral objetivo dividido entre os 3 autores (15 min) + cola de arguição |
+| `slides/apresentacao_artigo_parcial_sem_extras.pptx` e `.pdf` | Apresentação do 1º bimestre (11 slides) |
+| `slides/roteiro_apresentacao.md` | Roteiro oral do 1º bimestre |
 | `docs/guia_defesa.md` e `docs/conformidade.md` | Guia de estudo/defesa e conferência de requisitos |
 
 ## Executar no Windows

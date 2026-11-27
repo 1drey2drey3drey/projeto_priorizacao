@@ -23,6 +23,6 @@ O PDF do projeto tem precedência sobre rótulos conflitantes do modelo de plani
 | Teoria versus prática | Curvas, ajuste log-log, contagem de avaliações, testes exatos de permutação pareada e análise de *break-even* |
 | Código, gerador, testes e README | Incluídos, 18 testes unitários aprovados, experimento principal e 4 mitigações reproduzidos localmente |
 | Repositório público | Publicado e citado no artigo: `https://github.com/1drey2drey3drey/projeto_priorizacao` |
-| Apresentação e tabela de complexidades | Apresentação do 1º bimestre concluída (11 slides); preparar slides finais de 15 min para o seminário do 2º bimestre |
+| Apresentação e tabela de complexidades | Apresentação final do seminário concluída (`slides/apresentacao_seminario_final.pptx`, 15 slides, 15 min, com contexto prático, tabela obrigatória de complexidades, ajuste empírico + desvios e notas do orador) e roteiro dividido entre os 3 autores (`slides/roteiro_seminario_final.md`) |
 | Declaração de IA | Seção dedicada `\section*{Declaração de uso de ferramentas de IA}` incluída ao final do artigo |
 | Autoria, filiação e contatos | Andrey Lourival Andrade Garcia, Igor Cecim Vilhena e Andrey de Matos Gonçalves (Ciência da Computação — CESUPA) e e-mails acadêmicos incluídos no cabeçalho SBC |
